@@ -74,3 +74,45 @@ minimum/locked patch versions where warranted, in a separate local dependency co
 unrelated dependencies fixed where resolution permits. Run complete available regression checks,
 OpenAPI/auth/upload tests and independent security re-review. Keep detailed security findings
 private until the fix is merged, consistent with AGENTS.md; do not publish a finding report.
+
+## Six-part application expansion (2026-12-12)
+
+Mathew authorises all six priorities, a fuller connected GUI and synthetic datasets; the hard
+constraint is zero spend. No push or paid provisioning is authorised. Continue on the existing
+unpublished feature branch; remote main is unchanged. Native proofs still need an account.
+
+Implementation order:
+1. Add real PostgreSQL inventory schema, tenant-scoped state/revisions/grants/session/audit,
+   idempotent imports and jobs, through a separate versioned inventory schema migration. Keep
+   core Alembic head 0009 and vendor-risk contracts unchanged; inventory readiness checks its
+   own schema version. Apply all DDL explicitly, never in a request.
+2. Register source generation before computation; serialise updates and exports with the same
+   authority row lock. Pending/failed/expired/unknown authority denies export. Immutable analytical
+   manifests publish through this coordinator; do not claim discovery of unregistered remote edits.
+3. Add opt-in inventory API/app factory, reused API-key dependency, server-owned current grants,
+   signed Entra JWT verification and mapped identities. Isolate synthetic cookie sessions to an
+   explicit local demo mode; no admin bypass. No secrets in browser JS or fixtures.
+4. Add inventory job handler and optional registry wiring, preserving default vendor registry.
+   Compute from synthetic frozen inputs, persist through the existing fenced job transaction.
+5. Add authorised structured explanation boundary in agents, deterministic default, opt-in Azure
+   OpenAI adapter; optional Cosmos Gremlin adapter and Fabric handoff import. No live calls or
+   provisioning until account/free entitlement confirmed. Validate native receipts separately.
+6. Build a substantial dependency-free HTML/CSS/JS workbench served by the inventory app:
+   queue/search/filter, real forecast chart, decision detail, evidence, dependency graph,
+   revisions, distinct-actor approval, guarded export, data-quality runs and audit trail.
+   Generate synthetic catalogue/history. No fake Azure badges or dead primary buttons.
+7. Run original PostgreSQL tests using disposable local PostgreSQL 17+pgvector where available,
+   add meaningful integrated API/worker/race/access tests and browser interaction checks. Update
+   CI dependency checks, setup/teardown/runbook/proof docs and portfolio wording. Independent
+   architecture and security re-review required before claiming local verification.
+
+Architecture trade-off: inventory-specific schema migration/version separates new operational
+state from the existing vendor schema, avoiding any reinterpretation of its report contracts.
+The shared PostgreSQL transaction remains the authority for accepted published inventory inputs.
+Fabric is analytical source; an unobserved remote edit cannot honestly be called atomically
+checked. Require a source manifest/registered generation, freshness deadline and fail-closed mode.
+
+Free delivery: local PostgreSQL, synthetic data, deterministic providers and browser assets cost
+nothing. Fabric trial / Cosmos free tier / Entra / Azure OpenAI eligibility and limits must be
+verified on the actual account; no automatic pay-as-you-go fallback. Account setup may require
+user sign-in. Keep remaining native verification gates explicit instead of calling mocks native.
