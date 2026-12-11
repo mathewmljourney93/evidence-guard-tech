@@ -35,6 +35,12 @@ The 21 inventory tests, lint, formatting, mypy, wheel build and isolated install
 pass. Independent architecture/data-quality and security review: `VERDICT: ready` for this local
 concept. No full CI, container, Gitleaks or Microsoft-platform execution is claimed.
 
+## Follow-up local verification
+
+[Audit verification](audit-verification.json), 2026-12-12: 6,144 passed and 482 database tests
+skipped after ingestion fixes and dependency upgrades. Inventory tests: 22 passed; independent
+architecture and security re-review: `VERDICT: ready`. The demo output is unchanged.
+
 ## Real platform receipt template
 
 Do not populate these with generated values or substitute local IDs:

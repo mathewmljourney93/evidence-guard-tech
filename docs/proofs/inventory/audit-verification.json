@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-12",
+  "proof_level": "verified locally",
+  "tested_code_commit": "c00a9531096293a3357e7840a841c4b94fde63c1",
+  "branch": "feat/governed-inventory-decisions",
+  "full_local_pytest": {
+    "passed": 6144,
+    "skipped": 482,
+    "seconds": 135.96,
+    "failed": 0
+  },
+  "inventory_tests_passed": 22,
+  "independent_targeted_checks_passed": 196,
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "mypy": "passed; 245 source files",
+  "wheel_build": "passed",
+  "demo_result": "byte-identical to local-demo.json",
+  "architecture_review": "VERDICT: ready",
+  "security_review": "VERDICT: ready",
+  "locked_versions": {
+    "fastapi": "0.163.2",
+    "pydantic": "2.14.2",
+    "pydantic-core": "2.50.2"
+  },
+  "limits": [
+    "PostgreSQL integration skipped: no disposable database configured",
+    "No full CI, live providers, cloud identities or native Microsoft execution",
+    "Known-advisory review of selected dependencies, not an exhaustive vulnerability scan"
+  ],
+  "pushed": false
+}
