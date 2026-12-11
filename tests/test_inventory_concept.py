@@ -3,6 +3,7 @@
 import json
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
+from itertools import permutations
 from pathlib import Path
 from uuid import uuid4
 
@@ -84,10 +85,39 @@ def test_batch_quarantine_replay_correction_and_old_replay() -> None:
 
 def test_conflicting_duplicate_rows_are_not_arbitrarily_selected() -> None:
     row = json.loads((ROOT / "sales-batch.ndjson").read_text().splitlines()[0])
-    lines = [json.dumps(row), json.dumps(dict(row, units=30)), json.dumps(row)]
+    lines = [
+        json.dumps(row),
+        json.dumps(row),
+        "invalid-json",
+        json.dumps(dict(row, units=30)),
+        json.dumps(row),
+    ]
     batch = validate_batch(RawBatch(batch_id="conflict", content="\n".join(lines)))
     assert batch.accepted == ()
-    assert len(batch.quarantine) == 2
+    assert [(q.row_no, q.reason) for q in batch.quarantine] == [
+        (1, "conflicting_key"),
+        (2, "conflicting_key"),
+        (3, "invalid_schema"),
+        (4, "conflicting_key"),
+        (5, "conflicting_key"),
+    ]
+
+
+def test_merge_conflicts_cannot_hide_behind_a_higher_version() -> None:
+    row = (ROOT / "correction.ndjson").read_text().splitlines()[0]
+    original = validate_batch(RawBatch(batch_id="original", content=row)).accepted[0]
+    conflict = original.model_copy(update={"units": original.units + 1})
+    newer = original.model_copy(update={"source_version": original.source_version + 1})
+    for incoming in permutations((original, conflict, newer)):
+        with pytest.raises(ValueError, match="conflicting_source_version"):
+            merge_facts((), incoming)
+    # Retain the existing correction while checking conflicts within an older replay.
+    for incoming in permutations((original, conflict)):
+        with pytest.raises(ValueError, match="conflicting_source_version"):
+            merge_facts((newer,), incoming)
+    for incoming in permutations((original, newer)):
+        assert merge_facts((), incoming) == (newer,)
+    assert merge_facts((newer,), (original,)) == (newer,)
 
 
 def test_snapshot_grain_is_sku_site_day_not_event_id() -> None:

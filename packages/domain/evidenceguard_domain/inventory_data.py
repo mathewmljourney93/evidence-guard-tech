@@ -60,6 +60,7 @@ def validate_batch(batch: RawBatch) -> BatchResult:
     import hashlib
 
     accepted: dict[tuple[str, ...], InventoryFact] = {}
+    accepted_rows: dict[tuple[str, ...], list[int]] = {}
     bad: list[Quarantine] = []
     conflicting: set[tuple[str, ...]] = set()
     for n, line in enumerate(batch.content.splitlines(), start=1):
@@ -71,14 +72,19 @@ def validate_batch(batch: RawBatch) -> BatchResult:
         if fact.key in conflicting or (fact.key in accepted and accepted[fact.key] != fact):
             conflicting.add(fact.key)
             accepted.pop(fact.key, None)
+            bad.extend(
+                Quarantine(row_no=row_no, reason="conflicting_key")
+                for row_no in accepted_rows.pop(fact.key, ())
+            )
             bad.append(Quarantine(row_no=n, reason="conflicting_key"))
         else:
             accepted[fact.key] = fact
+            accepted_rows.setdefault(fact.key, []).append(n)
     return BatchResult(
         batch_id=batch.batch_id,
         raw_sha256=hashlib.sha256(batch.content.encode()).hexdigest(),
         accepted=tuple(sorted(accepted.values(), key=lambda f: f.key)),
-        quarantine=tuple(bad),
+        quarantine=tuple(sorted(bad, key=lambda q: q.row_no)),
     )
 
 
@@ -89,12 +95,18 @@ def merge_facts(
 
     Same source key/version with differing bytes fails the batch. Higher versions replace;
     lower versions are historical replay and cannot revert a correction.
+    Conflicts are checked across all supplied versions before choosing the latest. Prior
+    historical versions absent from existing cannot be checked without a retained history.
     """
-    result = {fact.key: fact for fact in existing}
-    for fact in incoming:
+    result: dict[tuple[str, ...], InventoryFact] = {}
+    versions: dict[tuple[tuple[str, ...], int], InventoryFact] = {}
+    for fact in (*existing, *incoming):
+        version_key = (fact.key, fact.source_version)
+        seen = versions.get(version_key)
+        if seen is not None and digest(fact) != digest(seen):
+            raise ValueError("conflicting_source_version")
+        versions[version_key] = fact
         previous = result.get(fact.key)
         if previous is None or fact.source_version > previous.source_version:
             result[fact.key] = fact
-        elif fact.source_version == previous.source_version and digest(fact) != digest(previous):
-            raise ValueError("conflicting_source_version")
     return tuple(sorted(result.values(), key=lambda f: f.key))
