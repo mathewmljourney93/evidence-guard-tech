@@ -58,3 +58,19 @@ must use an authoritative version lease/conditional release, not pretend a cache
 makes export atomic with Fabric. Unavailable/expired freshness must deny export.
 
 Review required: independent reviewer and security reviewer (AGENTS.md). No merge or push.
+
+## Follow-up bug and security audit (2026-12-12)
+
+Mathew explicitly requested a bug-fix agent and security-audit agent. Reproduce confirmed defects,
+fix reversible inventory issues with regression coverage, and re-review before local commit.
+Do not push or provision. Additional ingestion acceptance: same-key/same-version conflicts in
+an incoming batch must fail independent of ordering, and every removed conflicting raw row
+must have a quarantine entry. Retain historical replay semantics and document where discarded
+historical versions cannot be rechecked. Check current primary dependency advisories without
+sending source payloads or secrets to external tools. Produce a source snapshot for local review.
+
+Dependency follow-up: review current official upstream advisories and raise FastAPI and Pydantic
+minimum/locked patch versions where warranted, in a separate local dependency commit. Keep
+unrelated dependencies fixed where resolution permits. Run complete available regression checks,
+OpenAPI/auth/upload tests and independent security re-review. Keep detailed security findings
+private until the fix is merged, consistent with AGENTS.md; do not publish a finding report.
