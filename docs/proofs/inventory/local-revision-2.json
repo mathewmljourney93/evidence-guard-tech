@@ -1,0 +1,136 @@
+{
+  "review_id": "00000000-0000-4000-8000-000000000001",
+  "revision": 2,
+  "author_id": "00000000-0000-4000-8000-000000000002",
+  "recommendation": {
+    "schema_version": "evidenceguard.inventory-handoff.v1",
+    "tenant_id": "00000000-0000-4000-8000-000000000001",
+    "sku": "SKU-A",
+    "site": "SITE-A",
+    "as_of": "2026-10-09",
+    "authority_version": "local-delay-14",
+    "proof": "local",
+    "pipeline_run_id": "local-pipeline-14",
+    "dataset_version": "7416122ec6c6b606e1d2f941df326318d7af9d934e5633c7a8e93b2de15d8e97",
+    "forecast_run_id": "local-forecast-14",
+    "model_version": "seasonal-naive-v1",
+    "training_cutoff": "2026-10-09",
+    "predictions": [
+      {
+        "day": "2026-10-10",
+        "units": 9
+      },
+      {
+        "day": "2026-10-11",
+        "units": 10
+      },
+      {
+        "day": "2026-10-12",
+        "units": 11
+      },
+      {
+        "day": "2026-10-13",
+        "units": 12
+      },
+      {
+        "day": "2026-10-14",
+        "units": 13
+      },
+      {
+        "day": "2026-10-15",
+        "units": 8
+      },
+      {
+        "day": "2026-10-16",
+        "units": 7
+      },
+      {
+        "day": "2026-10-17",
+        "units": 9
+      },
+      {
+        "day": "2026-10-18",
+        "units": 10
+      },
+      {
+        "day": "2026-10-19",
+        "units": 11
+      },
+      {
+        "day": "2026-10-20",
+        "units": 12
+      },
+      {
+        "day": "2026-10-21",
+        "units": 13
+      },
+      {
+        "day": "2026-10-22",
+        "units": 8
+      },
+      {
+        "day": "2026-10-23",
+        "units": 7
+      }
+    ],
+    "on_hand": 20,
+    "on_order": 0,
+    "allocated": 0,
+    "buffer": 5,
+    "lead_days": 14,
+    "rule_version": "lead-demand-plus-buffer-v1",
+    "quantity": 125,
+    "graph_run_id": "local-graph-001",
+    "graph_paths": [
+      {
+        "supplier": "SUP-A",
+        "component": "COMP-A",
+        "sku": "SKU-A",
+        "site": "SITE-A",
+        "edge_source_ids": [
+          "edge-1",
+          "edge-2",
+          "edge-3"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "curated-recommendation",
+        "version": "local-delay-14",
+        "sha256": "4de8fba436fbef0e103a0f2221d60cd824e704704ab5017be4d83560287f9ac0",
+        "restricted": false
+      },
+      {
+        "source_id": "sales-batch",
+        "version": "1",
+        "sha256": "225d9c8cad7d7c33d59f06f997073be6ad17eacd700924f019dca2a25ae4c2f4",
+        "restricted": false
+      },
+      {
+        "source_id": "supplier-lead-SUP-A",
+        "version": "1",
+        "sha256": "8dc2b1a87c3c40b7b730cea9986d7c0c8a125def8494ba46670b7de49a9741b4",
+        "restricted": true
+      },
+      {
+        "source_id": "edge-1",
+        "version": "1",
+        "sha256": "79596c4732810d5abe0ca20bdc069eb3654b4cbed20a71b90940762b1da99d95",
+        "restricted": true
+      },
+      {
+        "source_id": "edge-2",
+        "version": "1",
+        "sha256": "79596c4732810d5abe0ca20bdc069eb3654b4cbed20a71b90940762b1da99d95",
+        "restricted": true
+      },
+      {
+        "source_id": "edge-3",
+        "version": "1",
+        "sha256": "79596c4732810d5abe0ca20bdc069eb3654b4cbed20a71b90940762b1da99d95",
+        "restricted": true
+      }
+    ]
+  }
+}

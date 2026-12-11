@@ -1,0 +1,51 @@
+{
+  "proof_level": "verified locally",
+  "date": "2026-12-11",
+  "repository": "https://github.com/mathewmljourney93/evidence-guard-tech",
+  "base_commit": "a9eda7257fd0695a701ef5028d39d5525a4c98f7",
+  "branch": "feat/governed-inventory-decisions",
+  "implementation_tree_without_verification_record": "e226a1bd42467789b6fec78e316ee40c8bd0800b",
+  "python": "3.12.16",
+  "uv": "0.13.13",
+  "checks": {
+    "baseline_pytest": {
+      "passed": 6122,
+      "skipped": 482
+    },
+    "final_pytest": {
+      "passed": 6143,
+      "skipped": 482,
+      "failed": 0,
+      "seconds": 136.0
+    },
+    "inventory_tests": {
+      "passed": 21
+    },
+    "targeted_inventory_and_existing_evaluation": {
+      "passed": 231
+    },
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "mypy": {
+      "result": "passed",
+      "source_files": 245
+    },
+    "wheel_build": "passed",
+    "isolated_wheel_demo": "passed; byte-identical to local-demo.json",
+    "frozen_revision_digest": "passed; matches released revision hash",
+    "architecture_data_quality_review": "VERDICT: ready",
+    "security_review": "VERDICT: ready"
+  },
+  "not_executed": {
+    "postgresql_integration": "EG_TEST_DATABASE_URL not configured; 482 tests skipped",
+    "full_ci": "not run; branch not pushed",
+    "containers": "Docker unavailable",
+    "gitleaks": "not installed; existing CI secret scan unchanged",
+    "claude_projects_beta_review": "connector unavailable; repository independent reviews used",
+    "microsoft_platform": "no tenant, capacity, subscription resources or live identities configured",
+    "inventory_app_integration": "PostgreSQL inventory state, API/worker wiring, Azure adapters and conditional authority release unfinished"
+  },
+  "resources_provisioned": false,
+  "live_model_calls": 0,
+  "pushed": false
+}

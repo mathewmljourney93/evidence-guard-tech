@@ -1,0 +1,8 @@
+[
+  {"source":"SUP-A","target":"COMP-A","relation":"supplies","source_id":"edge-1"},
+  {"source":"COMP-A","target":"SKU-A","relation":"used_by","source_id":"edge-2"},
+  {"source":"SKU-A","target":"SITE-A","relation":"stocked_at","source_id":"edge-3"},
+  {"source":"SUP-B","target":"COMP-B","relation":"supplies","source_id":"edge-4"},
+  {"source":"COMP-B","target":"SKU-B","relation":"used_by","source_id":"edge-5"},
+  {"source":"SKU-B","target":"SITE-B","relation":"stocked_at","source_id":"edge-6"}
+]

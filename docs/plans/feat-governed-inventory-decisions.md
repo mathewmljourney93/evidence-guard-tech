@@ -45,6 +45,11 @@ Azure OpenAI at the shared validated call boundary, Entra token verification/cur
 Cosmos Gremlin execution and non-admin test identities are separate unfinished acceptance
 items, not things the pure local demo proves. Do not add fake integrations to mark them done.
 
+## Fixture boundary
+
+Vendor-risk evaluation treats sample_data as a closed corpus. Inventory fixtures live under
+fixtures/inventory; do not weaken or change the existing corpus allowlist.
+
 ## Risks and rollback
 
 No new dependency or change to vendor-risk execution. Additive modules and docs can be removed

@@ -16,3 +16,14 @@ Short record of merged changes, newest first. Details live in each pull request.
   ADR-0028).
 - W8 (ADR-0027): review API routes, production `run_review` registration and Anthropic provider configuration, off unless `EG_REVIEW_PROVIDER` and `EG_REVIEW_MODEL` are set; in-flight reviews per tenant capped by `EG_REVIEW_MAX_IN_FLIGHT` (default 2, 429 over the cap).
 - Working agreement moved to `AGENTS.md`; every change now goes through a reviewed pull request.
+
+## Governed inventory concept (unreleased branch)
+
+- Add a separate versioned analytical handoff, numeric verifier, local evidence access policy,
+  exact-review approval and fail-closed observation checks without changing vendor risk.
+- Add synthetic sales/snapshots, correction and dependency fixtures, chronological baseline/
+  weekday-mean comparison and deterministic supplier-delay demonstration.
+- Add an ICM-inspired context handoff, proof checklist, architecture boundaries, trial notebook,
+  ISO 27001-aligned risk/control/evidence mapping and rerun/revoke/teardown instructions.
+- Native Microsoft execution and inventory PostgreSQL/API/worker/Azure OpenAI/Entra integration
+  are not verified or claimed by this concept. No resources, live calls or repository push.

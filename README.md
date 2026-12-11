@@ -72,3 +72,25 @@ Evaluation: see [docs/evaluation.md](docs/evaluation.md).
 ## License
 
 No license has been chosen yet; all rights reserved by the author.
+
+## Governed inventory decisions
+
+A second, synthetic concept demonstrates how a supplier delay changes a SKU/site reorder,
+while retaining this repository's vendor-risk workflow and public API. Run it without cloud
+credentials:
+
+```bash
+uv run --locked python -m evidenceguard_worker.inventory_demo
+```
+
+The local demonstration quarantines a bad sale, checks replay/corrections, compares chronological
+demand forecasts, follows supplier dependencies, verifies reorder arithmetic, denies restricted
+evidence access and prevents an old approval releasing a changed decision. A different approver
+releases the exact new revision. These are trusted local policy tests, not Azure identity or
+PostgreSQL inventory integration results.
+
+See the [proof pack](docs/proofs/inventory/README.md),
+[requirement map](docs/inventory/requirements.md), [boundaries](docs/inventory/architecture.md)
+and [trial runbook](docs/inventory/runbook.md). The Fabric notebook is prepared source;
+Fabric/MLflow, Cosmos Gremlin, Entra, Azure OpenAI and the inventory app persistence/API path
+still require implementation or platform execution. No Microsoft resources have been provisioned.
