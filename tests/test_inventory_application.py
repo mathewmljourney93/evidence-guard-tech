@@ -3,6 +3,7 @@
 import json
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from threading import Event
 from typing import Any, cast
 from uuid import UUID, uuid4
@@ -602,3 +603,74 @@ def test_entra_login_binds_nonce_maps_identity_and_rechecks_revocation(
         )
     with pytest.raises(InventoryDeniedError), transaction(factory) as session:
         store.session_actor(session, cookie, mode="entra")
+
+
+def test_runtime_privileges_allow_locked_review_without_grant_administration(
+    workspace: tuple[Engine, sessionmaker[Session]],
+) -> None:
+    engine, factory = workspace
+    with engine.begin() as connection:
+        connection.exec_driver_sql(
+            (Path(__file__).resolve().parents[1] / "infra/inventory/runtime-grants.sql").read_text()
+        )
+    with client_for(engine) as planner:
+        case = primary(planner)
+    approver_id, _name, role = store.PERSONAS["approver"]
+    actor = ActorContext(tenant_id=demo_tenant_id(store.DEMO_SLUG), actor_id=approver_id, role=role)
+    with transaction(factory) as session:
+        session.execute(text("SET LOCAL ROLE evidenceguard_inventory_runtime"))
+        assert session.execute(text("SELECT current_user")).scalar_one() == (
+            "evidenceguard_inventory_runtime"
+        )
+        assert not session.execute(
+            text("SELECT has_column_privilege(current_user,'inventory.grants','duties','UPDATE')")
+        ).scalar_one()
+        assert not session.execute(
+            text("SELECT has_column_privilege(current_user,'public.users','role','UPDATE')")
+        ).scalar_one()
+        store.decide(
+            session,
+            actor,
+            UUID(case["id"]),
+            revision_no=case["revision"],
+            sha256=case["revision_sha256"],
+            decision="approved",
+            comment="Synthetic review",
+        )
+        released = json.loads(
+            store.export_release(
+                session,
+                actor,
+                UUID(case["id"]),
+                revision_no=case["revision"],
+                sha256=case["revision_sha256"],
+            )
+        )
+        assert released["quantity"] == 55
+    with pytest.raises(DBAPIError), transaction(factory) as session:
+        session.execute(text("SET LOCAL ROLE evidenceguard_inventory_runtime"))
+        session.execute(text("UPDATE inventory.grants SET duties=ARRAY['approver']"))
+
+    # Principals without referencing rows prove the guard, rather than an incidental FK,
+    # prevents moving a privileged grant or changing an ungranted user's identity.
+    ungranted = uuid4()
+    with transaction(factory) as session:
+        session.execute(
+            text("INSERT INTO public.users(tenant_id,id,role) VALUES(:tenant,:id,'reviewer')"),
+            {"tenant": actor.tenant_id, "id": ungranted},
+        )
+    for statement, parameters in (
+        (
+            "UPDATE inventory.grants SET actor_id=:new WHERE tenant_id=:tenant AND actor_id=:old",
+            {"tenant": actor.tenant_id, "new": ungranted, "old": store.PERSONAS["steward"][0]},
+        ),
+        (
+            "UPDATE public.users SET id=:new WHERE tenant_id=:tenant AND id=:old",
+            {"tenant": actor.tenant_id, "new": uuid4(), "old": ungranted},
+        ),
+    ):
+        with pytest.raises(DBAPIError) as blocked, transaction(factory) as session:
+            session.execute(text("SET LOCAL ROLE evidenceguard_inventory_runtime"))
+            session.execute(text(statement), parameters)
+        assert getattr(blocked.value.orig, "sqlstate", None) == "23514"
+        assert "principal_identity_immutable" in str(blocked.value.orig)

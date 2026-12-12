@@ -137,3 +137,9 @@ For a separate runtime login, apply `infra/inventory/runtime-grants.sql` as the 
 after initialisation, then grant `evidenceguard_inventory_runtime` to that login. Set
 `EG_DATABASE_ADMIN_URL` only for the explicit `--init` step; `EG_DATABASE_URL` belongs to the
 runtime identity. The privilege script creates no passwords or login accounts.
+PostgreSQL row locks require UPDATE permission on at least one column of each locked table.
+The runtime group receives only identity-column UPDATE privileges on users/grants for those
+locks. Database triggers reject principal/grantee identity changes, including reassignment to
+an existing ungranted user; role, enabled, duties and source permissions remain read-only. A
+database regression executes approval/export as that non-owner role and rejects both direct
+duty changes and identity reassignment.
