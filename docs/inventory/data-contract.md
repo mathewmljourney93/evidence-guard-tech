@@ -12,7 +12,7 @@ All records are synthetic. Schema: `evidenceguard.inventory-handoff.v1` in
 | Graph edge | typed source/target + source_id | supplies, used_by, stocked_at; paths bind all three evidence IDs |
 | Prediction | SKU + site + forecast run + target date | Demand units for each calendar day after cutoff; full contiguous lead-time horizon |
 | Recommendation | tenant + SKU + site + authority version | max(0, lead-time demand + buffer - (on_hand + on_order - allocated)) |
-| Review revision | tenant + review identity + revision + digest (planned storage) | Author, exact frozen recommendation, history; never mutable in place |
+| Review revision | tenant + review identity + revision + envelope digest | Author, exact frozen recommendation, history; never mutable in place |
 
 `on_order=0`, `allocated=0` in this fixture. Buffer is five units, explicit policy rather than a
 statistical safety-stock claim. Negative stock position is permitted by allocated stock; reorder
@@ -29,11 +29,18 @@ cannot modify the prior tuple. Out-of-order older versions cannot revert a corre
 The dataset version hashes the daily demand. Input references also hash the graph fixture and
 curated rule inputs. Local fixture IDs use `local-`; they are not Microsoft pipeline/job IDs.
 The Fabric notebook writes raw, validated, quarantine and curated tables and a final handoff.
-Its code is prepared but not platform-verified. Run manifests and explicit source/digest IDs
-close provenance gaps; neither these nor the local graph prove native row/column-level lineage.
+Run manifests and explicit source/digest IDs close lineage gaps. Native catalog lineage is
+recorded separately from application source references; source IDs do not imply native
+row/column-level lineage.
 
 Models: weekly seasonal naive and a weekday mean trained on available past days only. Six
 non-overlapping seven-day rolling folds follow 28 training days. Select strictly lower mean
 absolute error (units); ties keep the baseline. MAE tolerates zero-demand days. Uncovered units
 assume one delivery before each fold, no starting stock and no buffer; this is an exposure
 illustration, not a validated service-level simulation or economic optimisation.
+
+The application wraps the recommendation in `InventoryReviewEnvelope`, binding advisory,
+provider/model and `InventoryForecastQuality` digest. `InventoryAnalyticalHandoff` carries the
+recommendation and matching quality together. Their Pydantic definitions in
+`inventory_workspace.py` generate the authoritative schemas. The inventory schema migration
+version is independent of the vendor-risk Alembic revision.

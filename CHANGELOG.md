@@ -4,6 +4,12 @@ Short record of merged changes, newest first. Details live in each pull request.
 
 ## Unreleased
 
+- Governed inventory workbench: synthetic catalogue and datasets, durable PostgreSQL review
+  state, source generation coordination, frozen evidence, independent approval and guarded
+  export; opt-in Fabric, Cosmos, Entra and Azure OpenAI adapters. Includes a connected
+  browser interface, automated acceptance walkthrough and setup/recovery documentation
+  (ADR-0031).
+
 - `eg-eval` evaluation harness (ADR-0029): a contract suite in CI that uses a scripted fake provider
   (it checks pipeline behaviour and is NOT a quality measurement), a budget-guarded live suite and
   reports. No live evaluation has been run and no model is chosen: the owner's spend cap is $0, so
@@ -17,7 +23,7 @@ Short record of merged changes, newest first. Details live in each pull request.
 - W8 (ADR-0027): review API routes, production `run_review` registration and Anthropic provider configuration, off unless `EG_REVIEW_PROVIDER` and `EG_REVIEW_MODEL` are set; in-flight reviews per tenant capped by `EG_REVIEW_MAX_IN_FLIGHT` (default 2, 429 over the cap).
 - Working agreement moved to `AGENTS.md`; every change now goes through a reviewed pull request.
 
-## Governed inventory concept (unreleased branch)
+## Earlier inventory concept foundation
 
 - Add a separate versioned analytical handoff, numeric verifier, local evidence access policy,
   exact-review approval and fail-closed observation checks without changing vendor risk.

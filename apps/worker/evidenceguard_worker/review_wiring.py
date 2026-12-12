@@ -71,3 +71,11 @@ def build_review_handler(
     return make_run_review_handler(
         provider, session_factory=session_factory, span_sink=LoggingSpanSink()
     )
+
+
+def build_inventory_handler(factory: sessionmaker[Session]) -> JobHandler:
+    """Compose the additional inventory workflow through the shared call boundary."""
+    from evidenceguard_agents.providers import inventory_explanation
+    from evidenceguard_worker.inventory_handler import compose_inventory_handler
+
+    return compose_inventory_handler(factory, inventory_explanation)

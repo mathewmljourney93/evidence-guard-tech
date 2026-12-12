@@ -1,0 +1,48 @@
+"""Start the inventory API and worker together, against the configured PostgreSQL database."""
+
+import argparse
+import os
+import subprocess
+import sys
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="EvidenceGuard inventory workspace")
+    parser.add_argument(
+        "--init", action="store_true", help="Explicitly migrate and seed synthetic data"
+    )
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--entra", action="store_true")
+    args = parser.parse_args()
+    if args.init:
+        admin_env = dict(os.environ)
+        if os.environ.get("EG_DATABASE_ADMIN_URL"):
+            admin_env["EG_DATABASE_URL"] = os.environ["EG_DATABASE_ADMIN_URL"]
+        subprocess.run(
+            [sys.executable, "-m", "evidenceguard_api.inventory_app", "init"],
+            env=admin_env,
+            check=True,
+        )
+    worker = subprocess.Popen([sys.executable, "-m", "evidenceguard_worker.inventory_run"])
+    try:
+        command = [
+            sys.executable,
+            "-m",
+            "evidenceguard_api.inventory_app",
+            "serve",
+            "--port",
+            str(args.port),
+        ]
+        command.append("--entra" if args.entra else "--demo")
+        subprocess.run(command, check=True)
+    finally:
+        worker.terminate()
+        try:
+            worker.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            worker.kill()
+            worker.wait()
+
+
+if __name__ == "__main__":
+    main()

@@ -25,10 +25,19 @@ eg-admin = "evidenceguard_api.admin:main"
 eg-worker = "evidenceguard_worker.__main__:main"
 eg-eval = "evidenceguard_worker.evaluation_run:main"
 
+[project.optional-dependencies]
+azure = [
+    "azure-identity>=1.25.1",
+    "gremlinpython>=3.7.3,<4",
+    "pyjwt[crypto]>=2.10.1,<3",
+]
+
 [dependency-groups]
 dev = [
     "httpx2>=2.13.1",
     "mypy>=2.4.0",
+    "playwright>=1.57.0",
+    "pyjwt[crypto]>=2.10.1,<3",
     "pytest>=9.1.1",
     "ruff>=0.17.0",
 ]

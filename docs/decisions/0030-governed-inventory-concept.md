@@ -1,6 +1,8 @@
 # ADR-0030: Inventory is an additive, versioned analytical handoff
 
-Proposed on feat/governed-inventory-decisions. Concept only, no deployed result.
+Historical first-slice decision. The integrated application extends this decision in
+[ADR-0031](0031-inventory-workbench-authority.md). The implementation constraints below describe
+the original concept stage.
 
 The inventory workflow uses a distinct digest/schema from the vendor report wrapper. Existing
 vendor routes, quote verifier, model contracts, worker registry and database migrations stay

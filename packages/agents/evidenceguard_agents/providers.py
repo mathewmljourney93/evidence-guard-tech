@@ -34,7 +34,11 @@ import dataclasses
 import math
 import time
 from collections.abc import Callable
-from typing import Protocol
+from typing import TYPE_CHECKING, Literal, Protocol
+
+if TYPE_CHECKING:
+    from evidenceguard_domain.context import ActorContext
+    from evidenceguard_domain.inventory import AdvisoryDraft, InventoryGrant, Recommendation
 
 from evidenceguard_domain.agent_outputs import OutputType, parse_output
 from evidenceguard_domain.model_calls import (
@@ -214,3 +218,54 @@ def call_validated(
         output = parse_output(checked.purpose, response.output_text)
         outcome = CallOutcome.INVALID_OUTPUT if output is None else CallOutcome.COMPLETED
     return result(outcome, dispatched=True, response=response, output=output, latency_ms=latency)
+
+
+# Inventory uses a separate closed schema; vendor verifier/analyst contracts stay unchanged.
+def inventory_explanation(
+    actor: "ActorContext",
+    grant: "InventoryGrant",
+    recommendation: "Recommendation",
+    transport: "Callable[[dict[str, object]], str] | None" = None,
+) -> "AdvisoryDraft":
+    """Authorise before preparing any model input, validate schema, then recheck every number.
+
+    The deterministic provider is the default. The optional transport receives only the public
+    curated projection and the closed output schema, never restricted supplier/graph metadata.
+    Document quotations continue through the original document-quote path, not this numeric schema.
+    """
+    from evidenceguard_domain.inventory import (
+        AdvisoryDraft,
+        NumericClaim,
+        authorised_sources,
+        digest,
+        verify_draft,
+    )
+
+    allowed = authorised_sources(actor, grant, recommendation)
+    if "curated-recommendation" not in {s.source_id for s in allowed}:
+        from evidenceguard_domain.inventory import InventoryDeniedError
+
+        raise InventoryDeniedError()
+    fields: tuple[
+        Literal["quantity", "lead_days", "on_hand", "on_order", "allocated", "buffer"], ...
+    ] = ("quantity", "lead_days", "on_hand", "on_order", "allocated", "buffer")
+    numeric = {field: getattr(recommendation, field) for field in fields}
+    sha = digest(recommendation)
+    if transport is None:
+        draft = AdvisoryDraft(
+            recommendation_sha256=sha,
+            claims=tuple(
+                NumericClaim(field=field, value=value, source_id="curated-recommendation")
+                for field, value in numeric.items()
+            ),
+        )
+    else:
+        request: dict[str, object] = {
+            "recommendation_sha256": sha,
+            "facts": numeric,
+            "source_id": "curated-recommendation",
+            "output_schema": AdvisoryDraft.model_json_schema(),
+        }
+        draft = AdvisoryDraft.model_validate_json(transport(request))
+    verify_draft(actor, grant, recommendation, draft)
+    return draft

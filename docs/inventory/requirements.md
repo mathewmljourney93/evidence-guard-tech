@@ -1,25 +1,25 @@
-# Requirement to proof map
+# Requirements and implementation map
 
-Each proof is labelled verified locally, verified on Microsoft's platform, simulated or design-only.
-The local concept is not the requested native platform evidence. A blank run ID is a blocker,
-never a successful run. Start at [the plan](../plans/feat-governed-inventory-decisions.md).
+| Discipline | Implementation | Review evidence |
+|---|---|---|
+| Data engineering | Exact raw bytes, daily event/snapshot grains, quarantine, monotonic corrections; Fabric notebook/OneLake handoff | Batch tests, pipeline screen, frozen source digests |
+| Applied ML | Seasonal naive and weekday mean, chronological backtesting, deterministic lead-time reorder rule; MLflow artifacts | Forecast screen, model metrics and prediction digest |
+| Knowledge graph | Typed supplier/component/SKU/site paths, affected and unaffected scope; Cosmos adapter and graph fixture | Impact scope, dependency diagram and adapter contract tests |
+| Evidence and approval | Versioned analytical handoff, independently checked numeric claims, immutable review envelope, distinct approver | Revision comparison, guarded export and durable audit |
+| Enterprise operations | Current server-side grants, revision-bound evidence, Entra PKCE/JWT, opt-in workload adapters, CI and runbook | Access denial/revocation tests, source/export race tests and browser walkthrough |
+| Employer interface | Search/filter queue, forecast chart, evidence catalog, protected source drawer, revisions, pipeline quality and audit views | Desktop/mobile browser acceptance and screenshots |
 
-| Workstream | Existing reuse / gap | Demo moment | Test or expected evidence | Available now / blocked |
-|---|---|---|---|---|
-| 1 Data engineering | Existing ingestion is documents, not facts | Bad row quarantined; replay unchanged; correction accepted | Event-key merge, snapshot grain, reason codes, run/source digests; real pipeline run ID and observed catalog lineage | Local fixture now; Fabric tenant/capacity/workspace required |
-| 2 ML | No inventory forecasting | Show baseline/candidate errors and deterministic reorder | Rolling chronological backtests; cutoff mutation test; MAE and unmet demand units; MLflow model/run/dataset and prediction IDs | Pure local forecasts now; Fabric Data Science/MLflow tracking blocked |
-| 3 Graph | No dependency graph | Delay affects SKU-A at Site-A but not Site-B | Typed Supplier->Component->SKU->Site known paths including unaffected sites; Gremlin observed response and request charge | Local traversal now; Cosmos Gremlin account and budget approval required |
-| 4 Verification | Frozen retrieval, quotes, wrapper hashes, exact approval, audit exist for vendor risk | Numeric tamper denied; new recommendation rejects old approval | Frozen handoff includes versions, rule, predictions, graph and sources; distinct approver; stale/unknown freshness denies export | Local domain contract now; PostgreSQL app integration and Azure OpenAI remain |
-| 5 Security/ops | Tenant-scoped API keys; reviewer/approver/admin; safe logs; CI | Planner cannot read restricted supplier evidence | Deny before payload/model, tenant isolation, permission change, author separation, stale approval; Entra non-admin identities and workload grants | Trusted local identities now; Entra tenant and service permissions blocked |
+All business records are synthetic. Local and Azure provider modes share the same review contract.
+The workspace context is [CONTEXT.md](CONTEXT.md); operational commands are in [runbook.md](runbook.md).
 
-## Release gates
-
-- Original unit and integration tests, OpenAPI compatibility and packaging boundaries preserved.
-- PostgreSQL inventory history is durable, append-only, tenant-bound and transactionally exported.
-- Worker handoff/retries use existing fenced writes; failed runs cannot replace authoritative output.
-- Planner sees approved public facts only; reviewer can inspect restricted sources; approver cannot
-  approve own revision. No direct lakehouse/graph access bypass for planner.
-- Actual Azure-mode JWT signature/issuer/audience/expiry checks and current permission revocation.
-- Live source changes between approval and export, or unknown freshness, deny release.
-- Real tenant, region, service availability and cost estimate checked before any provisioning.
-- Independent architecture, data-quality and access-control review; no claims of ISO certification.
+| Demo moment | Executable check |
+|---|---|
+| Bad row quarantined, replay/correction keeps fact grain | `test_inventory_concept.py::test_batch_quarantine_replay_correction_and_old_replay` |
+| Forecast ignores future demand and keeps the better baseline | `test_inventory_concept.py::test_chronological_forecast_cannot_see_future_demand` |
+| Supplier paths include affected sites and exclude others | `test_inventory_concept.py::test_graph_known_answer_includes_paths_and_excludes_other_site` |
+| Planner denied; granted steward reads the frozen record | `test_inventory_application.py::test_evidence_access_revocation_and_safe_audit` |
+| Changed source blocks export before recomputation completes | `test_inventory_application.py::test_source_registration_serializes_before_export` |
+| New independent approval releases exactly the new revision | `test_inventory_application.py::test_full_loop_persists_across_app_restarts` |
+| Native import carries its own quality and reserved generation | `test_inventory_application.py::test_native_handoff_requires_reservation_and_native_proof` |
+| Pipeline retry preserves immutable output identity | `test_inventory_analytics.py::test_notebook_retry_reuses_run_and_refuses_changed_inputs` |
+| Desktop/mobile employer walkthrough | `infra/ci/inventory_browser.py` |

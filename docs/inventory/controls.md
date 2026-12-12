@@ -1,17 +1,15 @@
-# ISO 27001-aligned evidence
+# ISO 27001-aligned engineering evidence
 
-This is a small risk/control/test mapping, not compliance or certification. Local domain tests
-are not proof of configured Azure security controls or operational recovery.
+This mapping organises engineering controls and test evidence; it is not a certification claim.
 
-| Risk | Control | Test / evidence | Proof level |
-|---|---|---|---|
-| Restricted supplier evidence reaches planner/model | Server-derived duties and per-source grants; authorise before fetch; safe release projection | Restricted/unknown ID same denial; steward grant then removal; release excludes restricted IDs | Verified locally for pure policy; API/model/data boundary design-only |
-| Cross-tenant access or admin bypass | Actor/grant/tenant binding; no admin content access | Foreign tenant, mismatched principal, admin and empty grants denied | Verified locally |
-| Author approves own recommendation | Distinct approver and exact review/revision digest | Author denial; stale approval after delay denied | Verified locally |
-| Facts change between approval and release | Recheck current authoritative version and approver grants; conditional source release required | Unknown/expired/mismatched observation and revoked approver denied | Local observation policy verified; distributed race solution design-only |
-| Duplicate, corrected or conflicting data changes quantity silently | Stable event/snapshot keys, monotonic source versions, raw digest, quarantine | Replay, correction, older replay, same-version conflict, invalid quantity | Verified locally; Delta/Spark execution unverified |
-| Model invents a reorder quantity | Deterministic rule, closed claims checked against frozen contract | Numeric/schema tamper, inaccessible citation, duplicate claims denied | Verified locally; Azure OpenAI unimplemented |
-| Lookahead or incorrect disruption scope | Training cutoff, chronological folds, typed graph paths | Future-demand poison; affected and unaffected fixture paths | Verified locally; MLflow/Cosmos native evidence blocked |
-| History/logs expose or erase evidence | Append-only PostgreSQL audit; content-free events | Existing vendor-risk tests preserved; inventory emits safe proof metadata | Existing design reused; inventory durable history design-only |
-| Failure or trial expiry destroys reproducibility | Retain raw versions and proof IDs; rerun/restore/teardown runbook | Immutable local merge leaves prior state; recovery instructions | Local merge verified; backup restore design-only |
-| Scope drifts into paid/live purchasing | Explicit cost/approval gate; advisory release; no ERP adapter | No outbound dependency in local concept; original CI/secret scan remains | Local concept; no resources created |
+| Risk | Control | Evidence |
+|---|---|---|
+| Unauthorised supplier disclosure | Server-owned classification, current duties/source grants, SQL projections, authorise before source retrieval | Planner403, steward allowed, revocation and forged classification regressions |
+| Identity or tenant spoofing | RS256 issuer/audience/expiry/tenant checks; immutable object-ID mapping; no token-role authority | Signed JWT tests, mismatched issuer/key/audience/tenant cases, current stored grants |
+| Approval applied to changed facts | Source reservation, immutable analytical bundle and review envelope; shared authority lock | Source/export race, stale hash and pending-generation tests |
+| Self-approval | Author differs from current authorised approver | Same-author regression and three-identity browser workflow |
+| Incorrect or duplicated facts | Stable event/snapshot grains, exact raw hashes, quarantine, monotonic versions | Replay, correction, unordered conflict and quarantine accounting tests |
+| Model changes the order | Deterministic rule and independent closed-claim validation | Numeric tamper, source-access and advisory-envelope checks |
+| Lost or rewritten decision history | Append-only database triggers; atomic release audit; immutable input generations | Database history mutation tests and app restart checks |
+| Unsafe changes and vulnerable dependencies | Branch plans, independent reviews, CI and upstream-advisory checks | Version-controlled workflow definitions and test receipts |
+| Recovery drift | Frozen dataset manifests, model/run IDs, rerun/revoke/teardown procedures | Pipeline records, quality and prediction hashes, operational runbook |

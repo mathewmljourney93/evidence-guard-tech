@@ -10,11 +10,11 @@ Read only the stage context needed, then follow its named inputs and outputs:
 |---|---|---|
 | Frame | [Brief](../plans/feat-governed-inventory-decisions.md), [proof checklist](requirements.md) | Scope, acceptance, blockers |
 | Data | [Data contract](data-contract.md) | Frozen validated facts and source digests |
-| Decide | Domain inventory_data, inventory_forecast, inventory_graph, inventory modules | Versioned recommendation, deterministic verification |
+| Decide | Domain inventory_data, inventory_forecast, inventory_graph, inventory_workspace and inventory modules | Versioned recommendation, deterministic verification |
 | Review | [Review brief](review-brief.md) | Independent verdict and private findings |
 | Prove | [Runbook](runbook.md), [proof pack](../proofs/inventory/README.md) | Expected/observed and explicit proof levels |
 
-Stable rules live in AGENTS.md and ADR-0030; code is the only implementation, this context does
+Stable rules live in AGENTS.md and ADR-0030/0031; code is the only implementation, this context does
 not duplicate it. Update a stage's contract before changing downstream assumptions. Retain
 prior proof outputs when inputs change and invalidate only downstream work. Do not copy secrets,
 transcripts or full unrelated project context into this workspace.

@@ -75,22 +75,21 @@ No license has been chosen yet; all rights reserved by the author.
 
 ## Governed inventory decisions
 
-A second, synthetic concept demonstrates how a supplier delay changes a SKU/site reorder,
-while retaining this repository's vendor-risk workflow and public API. Run it without cloud
-credentials:
+EvidenceGuard also provides an inventory review workbench: 12 synthetic products across three
+sites, demand forecasts, supplier dependency paths, protected evidence, revision comparison,
+independent approval and a complete decision audit trail.
 
-```bash
-uv run --locked python -m evidenceguard_worker.inventory_demo
-```
+![Inventory decision workbench](docs/inventory/screenshots/01-decision-queue.png)
 
-The local demonstration quarantines a bad sale, checks replay/corrections, compares chronological
-demand forecasts, follows supplier dependencies, verifies reorder arithmetic, denies restricted
-evidence access and prevents an old approval releasing a changed decision. A different approver
-releases the exact new revision. These are trusted local policy tests, not Azure identity or
-PostgreSQL inventory integration results.
+A supplier delay registers a new source generation and locks affected exports. The durable
+worker recalculates recommendations, checks numerical explanations and publishes immutable
+review envelopes. A different authorised person approves the exact new revision before export.
 
-See the [proof pack](docs/proofs/inventory/README.md),
-[requirement map](docs/inventory/requirements.md), [boundaries](docs/inventory/architecture.md)
-and [trial runbook](docs/inventory/runbook.md). The Fabric notebook is prepared source;
-Fabric/MLflow, Cosmos Gremlin, Entra, Azure OpenAI and the inventory app persistence/API path
-still require implementation or platform execution. No Microsoft resources have been provisioned.
+Start with [workspace setup](docs/inventory/runbook.md), [architecture](docs/inventory/architecture.md),
+[contracts and requirements](docs/inventory/requirements.md), and the [review walkthrough](docs/proofs/inventory/README.md).
+The original vendor-risk API and worker commands remain available independently.
+
+The local workspace uses PostgreSQL, synthetic identities and a deterministic explanation
+provider. Azure configuration adds Entra sign-in, Fabric analytical handoffs, Cosmos Gremlin
+scope analysis and the Azure OpenAI explanation adapter. Cloud providers are explicit opt-ins;
+the default review experience has no external API or subscription requirement.

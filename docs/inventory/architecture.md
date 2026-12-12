@@ -1,50 +1,60 @@
-# Data and identity boundaries
+# Inventory architecture
 
-Solid arrows describe the target flow. The current executable concept implements pure local
-validation, forecasts, traversal and policy only. Cloud services, inventory API/worker wiring,
-PostgreSQL inventory state and Entra are not deployed or integration-verified.
+The inventory application extends EvidenceGuard with an opt-in application factory. It shares
+the database infrastructure and durable job engine while keeping vendor-risk APIs, document
+quote verification, report hashes and default worker registration intact.
 
 ```mermaid
 flowchart TD
-    subgraph analytical["Microsoft analytical boundary: planned trial"]
-        raw["Synthetic inputs and raw archive"]
-        pipe["Data Factory and OneLake validation"]
-        ml["Fabric Data Science and MLflow"]
-        handoff["Versioned curated handoff"]
-        raw --> pipe --> ml --> handoff
+    subgraph client["Browser boundary"]
+        ui["Inventory workbench"]
     end
-    subgraph graph["Azure graph boundary: design-only"]
-        cosmos["Cosmos Gremlin dependencies"]
+    subgraph app["Application trust boundary"]
+        api["Inventory API and current grants"]
+        authority["PostgreSQL source coordinator"]
+        jobs["Durable worker and lease fence"]
+        compute["Forecast and numeric verification"]
+        history["Immutable review envelope and audit"]
+        release["Independent approval and conditional export"]
     end
-    subgraph identity["Identity boundary: design-only"]
-        entra["Entra identities and current grants"]
+    subgraph microsoft["Optional Microsoft data and identity boundary"]
+        identity["Entra PKCE and signed JWT"]
+        publisher["Fabric producer and immutable OneLake handoff"]
+        graph["Cosmos Gremlin dependency paths"]
+        model["Azure OpenAI numeric advisory"]
     end
-    subgraph app["Application boundary: existing EvidenceGuard"]
-        gate["Inventory authorisation and filtered retrieval: planned"]
-        worker["Fenced inventory worker and numeric checks: planned"]
-        pg["PostgreSQL inventory revisions and audit: planned"]
-        release["Exact approval and conditional release: planned"]
-        gate --> worker --> pg --> release
-    end
-    cosmos --> worker
-    handoff --> worker
-    entra --> gate
-    ai["Azure OpenAI advisory draft: design-only"]
-    worker --> ai --> worker
-    release --> output["Planner-safe record: no purchase order"]
+    ui --> api
+    identity --> api
+    publisher -->|"Register source, then publish"| api
+    api --> authority
+    authority --> jobs
+    jobs --> compute
+    graph --> compute
+    model --> compute
+    compute --> history
+    history --> release
+    authority --> release
 ```
 
-Do not give a planner workspace Contributor rights or direct unrestricted storage credentials.
-Filtering must occur before source payload fetch and before model dispatch, and at the source
-or service boundary that actually supplies the data. Merely returning a redacted JSON object
-is insufficient if another API still exposes the lakehouse or supplier document.
+The inventory schema has its own ordered SQL migrations and readiness endpoint. Core vendor
+Alembic remains at 0009. Immutable import, revision, approval and audit rows reject modification.
+The migration owner is separate from runtime roles.
 
-The pure policy takes a trusted ActorContext and current grant; it does not authenticate.
-`Recommendation` holds restricted reference metadata, so it is not a planner response model.
-The local release projection returns SKU/site/quantity, exact revision hash and approver only.
-The original vendor-risk API continues to use its existing API keys and role rules. Inventory
-duties extend the concept without changing the global Role enum or vendor-risk behaviour.
+A review envelope binds the analytical recommendation, structured advisory, explanation provider
+and model reference, and the quality manifest digest. This is a different schema from both the
+standalone inventory policy value and the vendor-risk report wrapper. No legacy hash changes meaning.
 
-The existing report lifecycle freezes document evidence by design. Inventory adds a separate
-need: an external analytical authority can change. Never silently change that vendor-risk
-snapshot promise. Use the distinct inventory schema and new review revision, retaining history.
+Planners receive public projections. The server owns source classification: an imported flag
+cannot make a supplier record public. Evidence requests name the reviewed revision and hash,
+then use that revision's frozen input manifest and the caller's current source grants.
+
+The author cannot approve their own revision. Export serialises with source registration and
+publication, rechecks the current approver, and records the digest of the released bytes in the
+same transaction. A registered source change, pending computation or expired publication lease
+blocks release. Nothing places an order.
+
+The free local mode supplies synthetic sessions, deterministic explanations and an in-process
+dependency traversal behind these same boundaries. Microsoft workload credentials remain
+server-side. Cosmos setup uses a separate writer credential; the worker uses a read-only key
+where the Gremlin connector requires key authentication. OneLake and Azure OpenAI adapters
+use workload tokens. Restrict outbound hosts and application origins through configuration.
