@@ -1,5 +1,20 @@
 # Threat model
 
+## Governed inventory boundaries
+
+The additive inventory workflow uses current server-owned duties and source grants,
+revision-bound evidence retrieval, a structured numeric model projection, immutable review
+envelopes and independent approval. Source registration and export share a PostgreSQL row
+lock so a registered analytical change blocks release immediately. Entra mode validates
+signed identity claims and resolves duties from stored grants; synthetic sessions are an
+explicit separate mode.
+
+The source producer must register changes before promoting them; immutable files and explicit
+run references support that contract. Database trigger protection assumes runtime identities
+do not own tables or their guards. See the [inventory architecture](inventory/architecture.md),
+[control matrix](inventory/controls.md) and [runtime setup](inventory/runbook.md). The original
+vendor-risk threat analysis follows.
+
 ## v0.1 summary
 
 This summary describes the system as it is in v0.1. The sections after it are the detailed record

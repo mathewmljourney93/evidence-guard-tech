@@ -21,6 +21,78 @@ Open `http://localhost:8000/inventory`. The launcher explicitly applies migratio
 `--init`, then starts the API and durable inventory worker together. Without `--init`, it uses
 the existing database. The original `eg-api`, `eg-worker` and vendor-risk contracts are unchanged.
 
+## Windows PowerShell
+
+Open the folder containing `pyproject.toml` in VS Code and select a PowerShell terminal.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed, then:
+
+```powershell
+uv python install 3.12
+uv sync --locked
+```
+
+For the local Compose database, start Docker Desktop, then:
+
+```powershell
+docker compose up -d postgres
+docker compose ps postgres
+$env:EG_DATABASE_URL = 'postgresql+psycopg://evidenceguard:evidenceguard-local-dev@127.0.0.1:5433/evidenceguard_dev'
+uv run --locked python infra/dev/run_inventory.py --init
+```
+
+Wait for the database to report healthy before launching. Keep quotes around the connection
+string: PowerShell treats it as a literal value. Environment configuration is read from the
+current terminal; a `.env` file is not loaded automatically.
+
+## Without Docker
+
+Docker supplies the database only. A PostgreSQL 17 server with pgvector 0.8.7 can run locally
+or on a free hosted database. [Neon Free](https://neon.com/pricing) is one option with no card
+required; its [extension list](https://neon.com/docs/extensions/pg-extensions) includes pgvector.
+Choose the Free plan and PostgreSQL 17, then use its SQL editor to run:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+SELECT extversion FROM pg_extension WHERE extname = 'vector';
+```
+
+Use a direct database connection, with pooling disabled, for migrations and the durable worker.
+Keep the connection string private. For the application's URL policy, remove unsupported
+query parameters such as `channel_binding=require`, and use `sslmode=verify-full` to verify
+both the server certificate and hostname. Supply the trusted CA bundle through `PGSSLROOTCERT`,
+which is read by libpq outside the application's URL allowlist. Follow
+[Neon's secure connection guidance](https://neon.com/docs/connect/connect-securely).
+
+On Windows, download the [Mozilla CA bundle distributed by curl](https://curl.se/docs/caextract.html)
+into the ignored local directory, then set the connection and launch:
+
+```powershell
+New-Item -ItemType Directory -Force .local | Out-Null
+Invoke-WebRequest -Uri 'https://curl.se/ca/cacert.pem' -OutFile '.local/neon-ca.pem'
+$env:PGSSLROOTCERT = (Resolve-Path '.local/neon-ca.pem').Path
+$env:EG_DATABASE_URL = 'postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=verify-full'
+uv run --locked python infra/dev/run_inventory.py --init
+```
+
+The URL above is a placeholder. Copy the provider-generated, URL-encoded credentials without
+changing their encoding. This keeps the app and GUI on your computer; its synthetic state is
+stored in the chosen database. Stay on the Free plan; the repository creates no hosted resources.
+
+## Stop and restart
+
+Press Ctrl+C to stop the launcher, API and worker. Start again from the same terminal with:
+
+```powershell
+uv run --locked python infra/dev/run_inventory.py
+```
+
+Set `EG_DATABASE_URL` again in a new terminal, and `PGSSLROOTCERT` for hosted TLS. Initialisation seeds the workspace and applies
+migrations; omit `--init` for ordinary restarts. For a Compose database, use
+`docker compose stop postgres` to stop it and `docker compose up -d postgres` to restart it.
+The hosted-database route has no Docker commands.
+
+## Review identities
+
 Three synthetic identities support review:
 
 | Identity | Responsibility |

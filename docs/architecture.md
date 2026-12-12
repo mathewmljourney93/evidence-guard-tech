@@ -4,6 +4,19 @@ This guide explains how EvidenceGuard fits together. Each section names the modu
 implement what it describes, so every statement can be checked against the code. The design
 reasons are in the [decision records](decisions/); this page describes what the code does.
 
+## Two workflows, shared foundations
+
+The vendor-risk API and inventory workbench share validated domain contracts, PostgreSQL,
+observability and the durable job engine. Inventory uses an opt-in application factory and
+worker registry, plus its own versioned SQL schema; the default vendor-risk commands and
+Alembic migration sequence retain their behavior. The browser assets are packaged with the
+inventory API, with no separate frontend service.
+
+See [inventory architecture](inventory/architecture.md) for source-generation coordination,
+analytical handoffs, identity boundaries and approval/export ordering, and the
+[review guide](inventory/employer-review.md) for the key code paths. The components and review
+pipeline below describe the original vendor-risk workflow.
+
 ## Components
 
 EvidenceGuard is one installable Python 3.12 distribution (`pyproject.toml`) with two

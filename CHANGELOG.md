@@ -4,6 +4,10 @@ Short record of merged changes, newest first. Details live in each pull request.
 
 ## Unreleased
 
+- Portfolio documentation now introduces both workflows, with a screenshot-led entry point,
+  an employer review guide, Windows PowerShell setup, a Docker-free PostgreSQL option and
+  linked inventory identity/data boundaries. Publication follows the existing branch/PR flow.
+
 - Governed inventory workbench: synthetic catalogue and datasets, durable PostgreSQL review
   state, source generation coordination, frozen evidence, independent approval and guarded
   export; opt-in Fabric, Cosmos, Entra and Azure OpenAI adapters. Includes a connected

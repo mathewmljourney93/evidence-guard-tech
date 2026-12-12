@@ -1,10 +1,21 @@
 # EvidenceGuard
 
-An auditable multi-agent review service for vendor risk. A reviewer uploads a vendor's documents (security questionnaires, policies, reports). EvidenceGuard indexes them, runs a set of review agents over the evidence, and produces a structured report in which every finding points back to a verbatim quote from a source document. A human approver then reviews, revises, approves and finalizes the report before it can be exported.
+EvidenceGuard turns evidence into reviewable decisions with traceable inputs, independent
+approval and guarded export. It combines a vendor-risk review API with a governed inventory
+workbench in one Python/FastAPI and PostgreSQL repository. All business data is synthetic.
 
-It is a pre-alpha portfolio project. Nothing is deployed and no live language model has been run against it. See [Limits](#limits).
+| Workflow | What the reviewer sees | Decision controls |
+|---|---|---|
+| Vendor risk | Structured findings with verbatim document quotations | Frozen retrieval, quote verification, revision-bound approval and finalisation |
+| Governed inventory | Demand forecast, stock position, supplier impact and reorder recommendation | Deterministic quantities, protected evidence, source generations and fresh independent approval |
 
-## What it does
+![Inventory decision workbench](docs/inventory/screenshots/01-decision-queue.png)
+
+**Start with the GUI:** [setup instructions](docs/inventory/runbook.md), including Windows
+PowerShell and a Docker-free database option. For a quick code review, follow the
+[employer walkthrough](docs/inventory/employer-review.md).
+
+## Vendor-risk workflow
 
 - Tenant-scoped API (FastAPI) with API-key authentication and roles (reviewer, approver, admin).
 - Document upload, revisioning, text extraction, chunking and embeddings stored in PostgreSQL with pgvector.
@@ -15,21 +26,29 @@ It is a pre-alpha portfolio project. Nothing is deployed and no live language mo
 
 ## Architecture
 
+```mermaid
+flowchart TD
+    vendor["Vendor-risk API"] --> db["PostgreSQL 17 and pgvector"]
+    inventory["Inventory browser workbench"] --> api["Inventory API and current grants"]
+    api --> db
+    db --> worker["Durable workers and lease fences"]
+    worker --> evidence["Verified evidence and immutable revisions"]
+    evidence --> approval["Independent approval and guarded export"]
+    fabric["Optional Fabric analytical handoff"] --> api
 ```
-client -> API (FastAPI) -> PostgreSQL 17 + pgvector <- worker (jobs: ingest, index, review)
-                                                          |
-                                                          +-> model provider (off by default)
-```
+
+The [inventory architecture](docs/inventory/architecture.md) shows analytical and identity
+boundaries, Entra sign-in and the optional Cosmos Gremlin and Azure OpenAI adapters.
 
 Code lives in `apps/` (API, worker) and `packages/` (domain, persistence, retrieval, agents, observability). Decisions are recorded in [docs/decisions](docs/decisions), the original plan in [docs/plan.md](docs/plan.md), and the threat model in [docs/threat-model.md](docs/threat-model.md). The architecture is described in [docs/architecture.md](docs/architecture.md). Responsible-AI notes are in [docs/responsible-ai.md](docs/responsible-ai.md).
 
-## Run it
+## Run the API and tests
 
 Requirements: Python 3.12, [uv](https://docs.astral.sh/uv/), and PostgreSQL 17 with the pgvector extension.
 
 ```
-uv sync
-uv run pytest               # unit tests, no database needed
+uv sync --locked
+uv run --locked pytest               # unit tests, no database needed
 ```
 
 Configuration is read from environment variables only (no `.env` file is loaded; see `.env.example` for the names). Integration tests need a disposable database whose name ends in `_test`:
@@ -61,8 +80,8 @@ Evaluation: see [docs/evaluation.md](docs/evaluation.md).
 
 ## Limits
 
-- No live model has been run, no model has been selected, and there are no quality, cost or latency figures.
-- No frontend. Single region. Nothing is deployed.
+- Vendor-risk model selection and live-provider evaluation are governed separately; see [evaluation](docs/evaluation.md).
+- The inventory workflow includes a browser GUI; vendor risk is API-first. Deployment is operator-managed.
 - The in-flight review cap limits concurrency per tenant, not total spend.
 - Append-only protection assumes the runtime database role does not own the tables.
 - No rate limiting on the API.
@@ -79,8 +98,6 @@ EvidenceGuard also provides an inventory review workbench: 12 synthetic products
 sites, demand forecasts, supplier dependency paths, protected evidence, revision comparison,
 independent approval and a complete decision audit trail.
 
-![Inventory decision workbench](docs/inventory/screenshots/01-decision-queue.png)
-
 A supplier delay registers a new source generation and locks affected exports. The durable
 worker recalculates recommendations, checks numerical explanations and publishes immutable
 review envelopes. A different authorised person approves the exact new revision before export.
@@ -89,7 +106,7 @@ Start with [workspace setup](docs/inventory/runbook.md), [architecture](docs/inv
 [contracts and requirements](docs/inventory/requirements.md), and the [review walkthrough](docs/proofs/inventory/README.md).
 The original vendor-risk API and worker commands remain available independently.
 
-The local workspace uses PostgreSQL, synthetic identities and a deterministic explanation
+The free review workspace uses PostgreSQL, synthetic identities and a deterministic explanation
 provider. Azure configuration adds Entra sign-in, Fabric analytical handoffs, Cosmos Gremlin
 scope analysis and the Azure OpenAI explanation adapter. Cloud providers are explicit opt-ins;
 the default review experience has no external API or subscription requirement.
