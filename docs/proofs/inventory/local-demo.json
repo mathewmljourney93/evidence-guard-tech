@@ -1,0 +1,33 @@
+{
+  "accepted": 71,
+  "affected": [
+    "SKU-A/SITE-A"
+  ],
+  "after_quantity": 125,
+  "baseline_mae": 0.5,
+  "baseline_uncovered_units": 21,
+  "batch_id": "local-batch-001",
+  "before_quantity": 55,
+  "candidate_mae": 1.6666666666666667,
+  "correction_fact_count": 71,
+  "folds": 6,
+  "limitations": "No Fabric, Azure identity, Cosmos, Azure OpenAI or PostgreSQL inventory proof",
+  "old_approval_denied": true,
+  "planner_restricted_read_denied": true,
+  "proof_level": "verified locally",
+  "quarantined": 1,
+  "raw_sha256": "225d9c8cad7d7c33d59f06f997073be6ad17eacd700924f019dca2a25ae4c2f4",
+  "release": {
+    "advisory_only": true,
+    "approver_id": "00000000-0000-4000-8000-000000000003",
+    "quantity": 125,
+    "revision": 2,
+    "revision_sha256": "b79a179a9863eb4f61cc5b98bbd26526a9075a2960f76d920363c619f6f30dac",
+    "schema": "evidenceguard.inventory-release.v1",
+    "site": "SITE-A",
+    "sku": "SKU-A"
+  },
+  "replay_idempotent": true,
+  "selected_model": "seasonal-naive-v1",
+  "unaffected": "SKU-B/SITE-B"
+}

@@ -1,0 +1,25 @@
+{
+  "proof_level": "verified locally",
+  "recorded_at": "2026-12-12T01:11:45.170351+00:00",
+  "browser": "chromium",
+  "steps_passed": 19,
+  "page_errors": 0,
+  "stale_export_status": 409,
+  "screenshots": 9,
+  "case_id": "e9a27290-c115-5d5a-8f0c-a9222243f63f",
+  "initial": {
+    "expected_quantity": 55,
+    "observed_quantity": 55,
+    "revision_sha256": "7f6c29c4b1e429be3ddee2e973674c083776da416a197991576e7a86f1d00805",
+    "pipeline_run_id": "9e9bc1eb-3043-4693-9e38-e9c67ff1b0b7"
+  },
+  "changed": {
+    "expected_quantity": 125,
+    "observed_quantity": 125,
+    "revision_sha256": "58f680e2097745e5f9e847c7dd8950626561527703add6c7104f548d83e5a870",
+    "pipeline_run_id": "48117f86-d21d-4752-9bea-90d433a45d7e",
+    "forecast_run_id": "forecast-48117f86-d21d-4752-9bea-90d433a45d7e",
+    "dataset_sha256": "5d513bf1355485e0be89ed60408be51dd4c626de7dab90f657061687647d5b08",
+    "independent_approval": true
+  }
+}

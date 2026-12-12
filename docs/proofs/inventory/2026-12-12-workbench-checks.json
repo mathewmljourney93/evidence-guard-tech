@@ -1,0 +1,48 @@
+{
+  "proof_level": "verified locally",
+  "recorded_at": "2026-12-12T01:20:42.917827+00:00",
+  "implementation_commit": "3e5f8c507044370bf57c912666b524e6d74f0e21",
+  "python": "3.12.16",
+  "database": {
+    "postgresql": "17.12",
+    "pgvector": "0.8.7",
+    "inventory_schema": 3,
+    "core_alembic": "0009"
+  },
+  "full_regression": {
+    "passed": 6666,
+    "seconds": 773.14
+  },
+  "post_review_focused": {
+    "passed": 121,
+    "seconds": 8.49
+  },
+  "post_review_postgresql_application": {
+    "passed": 13,
+    "seconds": 17.11
+  },
+  "browser_receipt": "2026-12-12-workbench-browser.json",
+  "static_checks": {
+    "ruff": "passed",
+    "format": "passed",
+    "mypy": "258 source files passed"
+  },
+  "dependency_audit": {
+    "known_vulnerabilities": 0,
+    "scope": "locked runtime including Azure extras"
+  },
+  "packaging": {
+    "wheel": "built",
+    "inventory_ui_assets": 3,
+    "inventory_migrations": 3
+  },
+  "reviews": {
+    "architecture": "VERDICT: ready",
+    "security": "VERDICT: ready"
+  },
+  "scope": "Synthetic local application, PostgreSQL, HTTP, worker, browser and offline adapter contracts",
+  "reproduce": {
+    "regression": "uv run --locked pytest (EG_TEST_DATABASE_URL set to a disposable PostgreSQL17+pgvector0.8.7 database)",
+    "browser": "uv run --locked python infra/ci/inventory_browser.py --receipt PATH (EG_DATABASE_URL ends _browser_test)"
+  }
+}
