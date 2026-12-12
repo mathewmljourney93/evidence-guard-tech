@@ -386,6 +386,7 @@ def test_encrypted_restore_preserves_history_and_replays_external_erasure(
             ).json()["id"]
             from sqlalchemy.exc import DBAPIError
 
+            from evidenceguard_observability.privacy_ledger import read_tombstones
             from evidenceguard_persistence.db import transaction
             from evidenceguard_worker import enterprise_ops as ops
 
@@ -396,7 +397,7 @@ def test_encrypted_restore_preserves_history_and_replays_external_erasure(
             eraser = ActorContext(
                 tenant_id=tenant, actor_id=inv.PERSONAS["steward"][0], role=Role.REVIEWER
             )
-            journal_read = ops.read_tombstones
+            journal_read = read_tombstones
             concurrent_erase_blocked = []
 
             def race_after_journal_read(*args: Any, **kwargs: Any) -> Any:
