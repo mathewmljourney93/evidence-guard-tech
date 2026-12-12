@@ -53,3 +53,10 @@ never personal content or identifying hashes. Historical vendor document contrac
 Signed exports require a public key trusted outside the database; an embedded self-signed key
 is not authenticity. Recovery drills use real PostgreSQL and disposable targets. Local model
 mutation profiles are labelled test fixtures; no paid LLM is needed to prove release gates.
+
+Recovery refinement: encrypted backups cover the full database. Verification and signed external
+privacy-journal replay must cover every enterprise tenant. Journal completeness is anchored in
+separately stored signed checkpoints, not inferred from files that happen to exist. Erasure
+uses prepared/committed intent states; unresolved prepared intents fail restore closed and an
+operator reconciles them against committed database state. A rolled-back intent must not erase
+subsequently held data during restore. Runtime grants and actual non-owner tests are required.
