@@ -60,8 +60,9 @@ an analytical current version. Candidate files are immutable; copying a file alo
 ## Fabric configuration
 
 Import `infra/fabric/inventory-trial.ipynb`, attach a lakehouse and upload the pure domain source
-under `Files/inventory/code/evidenceguard_domain`. Upload the small source fixtures under
-`Files/inventory/input`. Configure a Data Factory Notebook activity with its parameter cell:
+under `Files/inventory/code/evidenceguard_domain`. Upload the four files in `fixtures/inventory/` under
+`Files/inventory/input` (these are the single-SKU notebook inputs; the generator also produces
+the broader workbench catalogue). Configure a Data Factory Notebook activity with its parameter cell:
 `pipeline_run_id=@pipeline().RunId`, batch ID, source filename, lead days, authority version and
 `workspace_tenant_id` matching the application workspace. Use a compatible Python/Pydantic runtime.
 
