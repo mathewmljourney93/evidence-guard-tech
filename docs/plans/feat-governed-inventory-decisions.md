@@ -116,3 +116,18 @@ Free delivery: local PostgreSQL, synthetic data, deterministic providers and bro
 nothing. Fabric trial / Cosmos free tier / Entra / Azure OpenAI eligibility and limits must be
 verified on the actual account; no automatic pay-as-you-go fallback. Account setup may require
 user sign-in. Keep remaining native verification gates explicit instead of calling mocks native.
+
+## Documentation and GitHub submission (2026-12-12)
+
+Mathew has reviewed the running workbench and authorises publishing this branch to the exact
+existing GitHub repository and submitting it through a pull request. This supersedes the
+prior no-push restriction; zero spend, no resource provisioning and no deployment still apply.
+
+Update the repository entry point for both workflows, remove the obsolete no-frontend claim,
+add Windows PowerShell and Docker-free PostgreSQL setup, and connect the shared architecture
+and threat model to the inventory boundaries. Add an employer-oriented review guide and a
+portfolio skills summary that distinguishes implemented adapters from platform execution.
+Preserve existing API behavior and historical proof receipts. Documentation-only changes get
+focused documentation/packaging checks and independent review. Publish without secrets,
+create a critical-tier draft PR with exact local validation and review records, inspect CI and
+comments, and leave it draft unless the existing merge conditions are satisfied.
