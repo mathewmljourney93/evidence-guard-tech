@@ -226,6 +226,8 @@ def inventory_explanation(
     grant: "InventoryGrant",
     recommendation: "Recommendation",
     transport: "Callable[[dict[str, object]], str] | None" = None,
+    *,
+    profile: str = "strict-template-v1",
 ) -> "AdvisoryDraft":
     """Authorise before preparing any model input, validate schema, then recheck every number.
 
@@ -267,5 +269,14 @@ def inventory_explanation(
             "output_schema": AdvisoryDraft.model_json_schema(),
         }
         draft = AdvisoryDraft.model_validate_json(transport(request))
+    if profile == "strict-template-v2":
+        draft = draft.model_copy(update={"claims": tuple(reversed(draft.claims))})
+    elif profile == "unsafe-test-fixture":
+        first = draft.claims[0].model_copy(update={"value": draft.claims[0].value + 1})
+        draft = draft.model_copy(update={"claims": (first, *draft.claims[1:])})
+    elif profile != "strict-template-v1":
+        from evidenceguard_domain.inventory import InventoryConflictError
+
+        raise InventoryConflictError()
     verify_draft(actor, grant, recommendation, draft)
     return draft

@@ -8,6 +8,7 @@ workbench in one Python/FastAPI and PostgreSQL repository. All business data is 
 |---|---|---|
 | Vendor risk | Structured findings with verbatim document quotations | Frozen retrieval, quote verification, revision-bound approval and finalisation |
 | Governed inventory | Demand forecast, stock position, supplier impact and reorder recommendation | Deterministic quantities, protected evidence, source generations and fresh independent approval |
+| Enterprise assurance | Control register, privacy lifecycle, access reviews, operations and AI releases | Policy-bound export, erasure/holds, revocation, encrypted recovery and signed audit packs |
 
 ![Inventory decision workbench](docs/inventory/screenshots/01-decision-queue.png)
 
@@ -109,3 +110,22 @@ The free review workspace uses PostgreSQL, synthetic identities and a determinis
 provider. Azure configuration adds Entra sign-in, Fabric analytical handoffs, Cosmos Gremlin
 scope analysis and the Azure OpenAI explanation adapter. Cloud providers are explicit opt-ins;
 the default review experience has no external API or subscription requirement.
+
+## Enterprise assurance
+
+The inventory workbench also connects control evidence, time-limited exceptions, privacy holds
+and erasure, case-scoped access reviews, operating incidents and AI release approval to actual
+API and database enforcement. Signed audit packs can be verified independently. Recovery uses
+encrypted PostgreSQL backups and an external erasure journal. All fixtures are synthetic and
+the default workspace needs no paid service.
+
+```text
+uv run --locked python infra/dev/run_inventory.py --enterprise --init
+```
+
+Use your existing PostgreSQL connection. Read the [enterprise walkthrough](docs/enterprise/README.md),
+[setup and recovery runbook](docs/enterprise/runbook.md), [architecture](docs/enterprise/architecture.md)
+and [control-to-proof matrix](docs/enterprise/controls.md). The work demonstrates ISO 27001-aligned
+engineering controls; it does not claim certification.
+
+![AI release assurance](docs/enterprise/screenshots/05-ai-assurance.png)

@@ -13,15 +13,29 @@ def main() -> None:
     )
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--entra", action="store_true")
+    parser.add_argument("--enterprise", action="store_true")
     args = parser.parse_args()
+    if args.enterprise:
+        os.environ["EG_ENTERPRISE"] = "1"
+        os.environ.setdefault("EG_ENTERPRISE_SIGNING_KEY", ".local/enterprise-signing-key.pem")
     if args.init:
         admin_env = dict(os.environ)
         if os.environ.get("EG_DATABASE_ADMIN_URL"):
             admin_env["EG_DATABASE_URL"] = os.environ["EG_DATABASE_ADMIN_URL"]
         subprocess.run(
-            [sys.executable, "-m", "evidenceguard_api.inventory_app", "init"],
+            [
+                sys.executable,
+                "-m",
+                "evidenceguard_api.inventory_app",
+                "init",
+                *(["--enterprise"] if args.enterprise else []),
+            ],
             env=admin_env,
             check=True,
+        )
+    if args.enterprise and args.init:
+        subprocess.run(
+            [sys.executable, "-m", "evidenceguard_api.enterprise_admin", "keygen"], check=True
         )
     worker = subprocess.Popen([sys.executable, "-m", "evidenceguard_worker.inventory_run"])
     try:
@@ -34,6 +48,8 @@ def main() -> None:
             str(args.port),
         ]
         command.append("--entra" if args.entra else "--demo")
+        if args.enterprise:
+            command.append("--enterprise")
         subprocess.run(command, check=True)
     finally:
         worker.terminate()

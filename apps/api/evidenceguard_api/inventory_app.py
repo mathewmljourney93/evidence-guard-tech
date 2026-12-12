@@ -80,6 +80,7 @@ def create_inventory_app(
     *,
     database: AppDatabase | None = None,
     demo: bool = False,
+    enterprise: bool = False,
     entra_authenticator: "EntraIdentity | None" = None,
 ) -> FastAPI:
     """Compose inventory on the shared backend, with explicit synthetic-session opt-in."""
@@ -168,6 +169,11 @@ def create_inventory_app(
                 resolved = entra_authenticator(request)
             else:
                 resolved = authenticated_actor(request, None)
+            if enterprise:
+                from evidenceguard_persistence.enterprise import require_actor
+
+                with transaction(db.session_factory()) as session:
+                    require_actor(session, resolved)
             request.state.inventory_actor = resolved
             return resolved
         except DatabaseConfigurationError:
@@ -236,6 +242,7 @@ def create_inventory_app(
     def config() -> dict[str, Any]:
         return {
             "demo": demo,
+            "enterprise": enterprise,
             "identity_mode": "synthetic" if demo else "entra" if entra_authenticator else "api-key",
             "workspace": "Northline Trading",
             "data": "synthetic",
@@ -248,6 +255,10 @@ def create_inventory_app(
             raise HTTPException(status_code=404)
         with transaction(db.session_factory()) as session:
             token, resolved = store.create_demo_session(session, body.persona)
+            if enterprise:
+                from evidenceguard_persistence.enterprise import require_actor
+
+                require_actor(session, resolved)
         response.set_cookie(
             COOKIE,
             token,
@@ -372,6 +383,10 @@ def create_inventory_app(
         case_id: UUID, body: Release, current: Annotated[ActorContext, Depends(actor)]
     ) -> Response:
         with transaction(db.session_factory()) as session:
+            if enterprise:
+                from evidenceguard_persistence.enterprise import export_gate
+
+                export_gate(session, current, case_id)
             payload = store.export_release(
                 session, current, case_id, revision_no=body.revision, sha256=body.sha256
             )
@@ -394,8 +409,19 @@ def create_inventory_app(
         sha256: Annotated[str, Query(pattern="^[a-f0-9]{64}$")],
     ) -> dict[str, Any]:
         with transaction(db.session_factory()) as session:
+            additional: tuple[str, ...] = ()
+            if enterprise:
+                from evidenceguard_persistence.enterprise import temporary_sources
+
+                additional = temporary_sources(session, current, case_id)
             return store.evidence(
-                session, current, case_id, source_id, revision_no=revision, sha256=sha256
+                session,
+                current,
+                case_id,
+                source_id,
+                revision_no=revision,
+                sha256=sha256,
+                additional_sources=additional,
             )
 
     @app.get("/v1/inventory/audit")
@@ -408,6 +434,10 @@ def create_inventory_app(
         with transaction(db.session_factory()) as session:
             return {"items": store.pipeline_rows(session, current)}
 
+    if enterprise:
+        from evidenceguard_api.enterprise_routes import install
+
+        install(app, db, actor)
     app.mount("/inventory/assets", StaticFiles(directory=STATIC), name="inventory-assets")
     return app
 
@@ -418,6 +448,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--demo", action="store_true")
     parser.add_argument("--entra", action="store_true")
+    parser.add_argument("--enterprise", action="store_true")
     args = parser.parse_args()
     if args.command == "init":
         settings = load_database_settings()
@@ -427,6 +458,11 @@ def main() -> None:
             factory = create_session_factory(engine)
             store.migrate_inventory(factory)
             store.seed_workspace(factory)
+            if args.enterprise:
+                from evidenceguard_persistence import enterprise as assurance
+
+                assurance.migrate(factory)
+                assurance.seed(factory)
         finally:
             engine.dispose()
         print("Inventory schema and synthetic workspace are ready.")
@@ -455,7 +491,12 @@ def main() -> None:
                 ),
             )
         uvicorn.run(
-            create_inventory_app(database=database, demo=args.demo, entra_authenticator=identity),
+            create_inventory_app(
+                database=database,
+                demo=args.demo,
+                entra_authenticator=identity,
+                enterprise=args.enterprise,
+            ),
             host="127.0.0.1",
             port=args.port,
             access_log=False,

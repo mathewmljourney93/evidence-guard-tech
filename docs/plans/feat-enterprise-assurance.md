@@ -60,3 +60,10 @@ separately stored signed checkpoints, not inferred from files that happen to exi
 uses prepared/committed intent states; unresolved prepared intents fail restore closed and an
 operator reconciles them against committed database state. A rolled-back intent must not erase
 subsequently held data during restore. Runtime grants and actual non-owner tests are required.
+
+CI refinement: add matching PostgreSQL 17 client setup to database jobs and increase only the
+core integration timeout to 25 minutes. The existing workflow pin test explicitly removes these
+two reviewed additions before checking the historical baseline hash; original checks stay pinned.
+Recovery and publication use a consistent coordinator-before-grant lock order. Restore retains
+live source coordinator locks until receipt creation; checkpoint records pin monotonic marker
+revisions and terminal states, rejecting older authentic copies during reconciliation.

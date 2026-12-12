@@ -803,8 +803,20 @@ def evidence(
     *,
     revision_no: int,
     sha256: str,
+    additional_sources: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     grant = current_grant(session, actor)
+    if additional_sources:
+        if set(additional_sources) - {"supplier-record"}:
+            raise InventoryDeniedError()
+        grant = grant.model_copy(
+            update={
+                "duties": tuple(sorted(set(grant.duties) | {"steward"})),
+                "restricted_sources": tuple(
+                    sorted(set(grant.restricted_sources) | set(additional_sources))
+                ),
+            }
+        )
     _case(session, actor, case_id)
     revision, stored = _revision(session, actor, case_id, revision_no)
     if stored["sha256"] != sha256:
