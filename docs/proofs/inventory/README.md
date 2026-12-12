@@ -29,3 +29,7 @@ The [connected-browser receipt](2026-12-12-workbench-browser.json) records actua
 pipeline/forecast IDs, dataset and review digests, expected-versus-observed quantities, a
 blocked stale export and the final independent approval. Regenerate it with the browser
 acceptance command and `--receipt PATH`; do not edit observed results by hand.
+
+The [application check receipt](2026-12-12-workbench-checks.json) ties the local regression,
+post-review checks, packaging and review verdicts to the implementation commit. Focused
+reruns overlap the full suite and are recorded separately.
