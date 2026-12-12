@@ -131,3 +131,13 @@ Preserve existing API behavior and historical proof receipts. Documentation-only
 focused documentation/packaging checks and independent review. Publish without secrets,
 create a critical-tier draft PR with exact local validation and review records, inspect CI and
 comments, and leave it draft unless the existing merge conditions are satisfied.
+
+## PR CI documentation correction (2026-12-12)
+
+All six failing push/PR checks on e4a1303 report the same existing README evaluation-pointer
+contract. The final documentation refresh added a duplicate link outside the canonical
+Evaluation section. Remove that duplicate without changing the test or application code.
+Reproduce the failure first, run the evaluation-report and documentation checks, then the
+complete non-integration suite, lint and types. Independent reviewer checks the narrow delta.
+Keep the PR draft pending the new remote CI run; distribute a fast-forward patch/bundle while
+connected GitHub writes remain unavailable. No runtime/data/identity behavior changes.
