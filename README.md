@@ -80,7 +80,6 @@ Evaluation: see [docs/evaluation.md](docs/evaluation.md).
 
 ## Limits
 
-- Vendor-risk model selection and live-provider evaluation are governed separately; see [evaluation](docs/evaluation.md).
 - The inventory workflow includes a browser GUI; vendor risk is API-first. Deployment is operator-managed.
 - The in-flight review cap limits concurrency per tenant, not total spend.
 - Append-only protection assumes the runtime database role does not own the tables.
