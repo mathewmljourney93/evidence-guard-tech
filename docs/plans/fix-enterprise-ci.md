@@ -12,3 +12,5 @@ do not bypass signature verification or mutate runner-wide sources. Test setup w
 command doubles and failure propagation, run full-history Gitleaks with the pinned binary,
 and retain existing workflow baseline tests. Obtain independent review before handing off
 an additive commit/bundle to update the existing PR. No application code changes or spend.
+
+Pin the inventory workflow to Ubuntu24.04 to match the reviewed Noble PGDG sources.
