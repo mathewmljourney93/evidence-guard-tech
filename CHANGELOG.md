@@ -4,6 +4,16 @@ Short record of merged changes, newest first. Details live in each pull request.
 
 ## Unreleased
 
+- Opt-in enterprise assurance in the existing inventory workbench: policy/evidence revisions
+  and bounded exceptions at export; synthetic contact retention, holds and erasure; case-scoped
+  temporary access, reviews and principal revocation; measured job objectives and incidents;
+  evaluated, independently approved deterministic AI profiles used by the actual worker.
+- Separate enterprise schema 1, restricted runtime grants, Ed25519 audit packs, AES-GCM
+  PostgreSQL backup/restore and a signed external erasure journal with separate checkpoints.
+  Includes multi-tenant recovery, interrupted-erasure reconciliation, worker process recovery,
+  five GUI sections, connected browser acceptance and reproducible operator documentation
+  (ADR-0032). Core Alembic 0009 and inventory schema 3 remain supported.
+
 - Portfolio documentation now introduces both workflows, with a screenshot-led entry point,
   an employer review guide, Windows PowerShell setup, a Docker-free PostgreSQL option and
   linked inventory identity/data boundaries. Publication follows the existing branch/PR flow.

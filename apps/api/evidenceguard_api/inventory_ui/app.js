@@ -1,3 +1,4 @@
+import {renderEnterprise} from './enterprise.js';
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
@@ -76,10 +77,11 @@ async function refresh(){
  state.cases=cases.items;state.runs=runs.items;state.audit=audit.items;
 }
 function shell(page) {
- const nav=[['overview','grid','Overview'],['queue','list','Decision queue'],['pipelines','flow','Pipeline runs'],['evidence','file','Evidence catalog'],['audit','clock','Audit trail'],['platform','layers','Platform map']];
+ const nav=[['overview','grid','Overview'],['queue','list','Decision queue'],['pipelines','flow','Pipeline runs'],['evidence','file','Evidence catalog'],['audit','clock','Audit trail'],['platform','layers','Platform map'],...(state.config.enterprise? [['controls','shield','Controls & evidence'],['privacy','file','Privacy lifecycle'],['access','lock','Access governance'],['operations','factory','Operations'],['assurance','chart','AI assurance']]:[])];
  const actualPage=page==='case'?'queue':page;
  const initials=state.me.name.split(' ').map(s=>s[0]).join('');
  root.innerHTML=`<div class="app-shell"><aside class="sidebar">${brand()}<div class="workspace-label">WORKSPACE</div><nav aria-label="Main navigation">${nav.map(([id,i,label])=>`<a class="nav-item ${actualPage===id?'active':''}" href="#${id}">${icon(i)}${label}${id==='queue'?`<span class="nav-count">${state.cases.filter(c=>c.status==='needs_review').length}</span>`:''}</a>`).join('')}</nav><div class="sidebar-bottom"><div class="workspace-block"><div class="workspace-avatar">NT</div><div><strong>Northline Trading</strong><small>Inventory operations</small></div></div><div class="sidebar-foot"><span class="dot"></span>PostgreSQL connected <span>·</span> Local workspace</div></div></aside><div class="main-shell"><header class="topbar"><div class="breadcrumbs"><span>Northline Trading</span><span>/</span><strong>Inventory</strong><span>/</span><strong>${esc(nav.find(x=>x[0]===actualPage)?.[2]||'Decision')}</strong></div><div class="top-right"><label class="global-search">${icon('search')}<input id="global-search" aria-label="Search decisions" placeholder="Find a decision…" value="${esc(state.search)}"><span class="keycap">/</span></label><span class="divider"></span><div class="user-control"><button class="user-button" id="profile-button" aria-label="Change workspace identity"><span class="avatar">${initials}</span><span><span class="user-name">${esc(state.me.name)}</span><span class="user-role">${esc(state.me.duties.join(' / '))}</span></span><span class="chev">⌄</span></button></div></div></header><main class="content" id="content"></main></div></div>`;
+ if(state.config.enterprise&&window.matchMedia('(max-width:720px)').matches)$('.nav-item.active')?.scrollIntoView({block:'nearest',inline:'nearest'});
  $('#profile-button').onclick=()=>{
   const old=$('.profile-menu');if(old){old.remove();return;}
   const menu=document.createElement('div');menu.className='profile-menu';menu.innerHTML=`<div class="profile-label">${state.config.demo?'SYNTHETIC IDENTITIES':'WORKSPACE'}</div>${state.config.demo?[['planner','Alex Morgan','Planner'],['steward','Sam Rivera','Data steward'],['approver','Jordan Lee','Approver']].map(([id,n,d])=>`<button data-switch="${id}">${n}<small>${d}</small></button>`).join(''):''}<button id="sign-out">Sign out</button>`;$('.user-control').append(menu);$$('[data-switch]',menu).forEach(b=>b.onclick=()=>signIn(b.dataset.switch));$('#sign-out').onclick=async()=>{await api('/session',{method:'DELETE'});state.me=null;loginView();};
@@ -135,7 +137,7 @@ async function route(){
  const [page='queue',id]=location.hash.slice(1).split('/');shell(page);
  try{
   if(page==='case'&&id){$('#content').innerHTML='<div class="loading"><span class="spinner"></span>Loading frozen decision evidence…</div>';const detail=await api('/cases/'+id);if(sequence!==routeSequence)return;state.detail=detail;if(detail.revision)renderDetail(detail);else $('#content').innerHTML=heading('Preparing recommendation','The durable worker is processing the source batch.')+'<div class="panel empty"><span class="spinner"></span>Forecast and verification are running.</div>';}
-  else if(page==='pipelines')renderPipelines();else if(page==='audit')renderAudit();else if(page==='evidence')await renderEvidence();else if(page==='platform')renderPlatform();else renderQueue(page==='overview');
+  else if(['controls','privacy','access','operations','assurance'].includes(page)&&state.config.enterprise)await renderEnterprise(page,{api,esc,icon,heading,footer,modal,closeModal,toast,me:state.me,cases:state.cases,current:()=>sequence===routeSequence,reload:route});else if(page==='pipelines')renderPipelines();else if(page==='audit')renderAudit();else if(page==='evidence')await renderEvidence();else if(page==='platform')renderPlatform();else renderQueue(page==='overview');
   if(state.cases.some(c=>!c.authority_ready))pollTimer=setTimeout(async()=>{try{await refresh();route();}catch(e){toast(e.message,true);}},1200);
  }catch(e){$('#content').innerHTML='<div class="panel empty">The decision could not be loaded. Return to the queue and refresh.</div>';toast(e.message,true);}
 }

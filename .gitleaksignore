@@ -1,0 +1,6 @@
+# Public Ed25519 key fingerprints in synthetic signed audit proofs, independently checked.
+# Exact historical findings only; full-history scanning and all rules remain enabled.
+51db98cf874a3c951a4e4ee64888f11ad9438dcb:docs/proofs/enterprise/signed-audit-pack.json:generic-api-key:2
+51db98cf874a3c951a4e4ee64888f11ad9438dcb:docs/proofs/enterprise/browser.json:generic-api-key:44
+dba7ab85bf142072c92faa92f7f0fb6861f517c1:docs/proofs/enterprise/signed-audit-pack.json:generic-api-key:2
+dba7ab85bf142072c92faa92f7f0fb6861f517c1:docs/proofs/enterprise/browser.json:generic-api-key:44

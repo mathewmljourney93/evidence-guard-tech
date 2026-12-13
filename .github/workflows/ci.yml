@@ -493,7 +493,7 @@ jobs:
     # is Ubuntu-only; the verify job keeps the database-independent checks on both systems.
     name: integration (ubuntu-24.04, PostgreSQL 17 + pgvector)
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
@@ -530,6 +530,9 @@ jobs:
 
       - name: Install locked dependencies
         run: uv sync --locked
+
+      - name: PostgreSQL recovery client tools
+        run: bash infra/ci/postgres_client.sh
 
       - name: Confirm the database is ready
         run: docker exec "${{ job.services.postgres.id }}" pg_isready -U evidenceguard -d evidenceguard_test

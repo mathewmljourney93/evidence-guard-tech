@@ -83,7 +83,12 @@ def make_handler(
         advisory = explain(actor, grant, rec)
         ctx.check()
         with ctx.fenced(finish=True) as fence:
-            # Re-read grants after the asynchronous computation before publication.
+            # Enterprise coordinator precedes grant locks, matching principal revocation.
+            if advisory.get("enterprise_authority") is not None:
+                from evidenceguard_persistence.enterprise import check_release_authority
+
+                check_release_authority(fence.session, actor, advisory["enterprise_authority"])
+                quality["enterprise_release"] = advisory["enterprise_authority"]
             current_grant(fence.session, actor, lock=True)
             publish_revision(
                 fence.session,
@@ -122,10 +127,27 @@ def compose_inventory_handler(
     def explain(
         actor: "ActorContext", grant: "InventoryGrant", rec: "Recommendation"
     ) -> dict[str, Any]:
+        profile = "strict-template-v1"
+        authority = None
+        if os.environ.get("EG_ENTERPRISE") == "1":
+            from evidenceguard_persistence.enterprise import release_authority
+
+            if transport is not None:
+                raise InventoryConflictError()
+            with transaction(factory) as session:
+                authority = release_authority(session, actor)
+                profile = authority["profile"]
         return {
-            "draft": explanation(actor, grant, rec, transport).model_dump(mode="json"),
+            "draft": explanation(actor, grant, rec, transport, profile=profile).model_dump(
+                mode="json"
+            ),
+            **({"enterprise_authority": authority} if authority is not None else {}),
             "provider": "azure-openai" if transport is not None else "deterministic",
-            "model": transport.deployment if transport is not None else "numeric-template-v1",
+            "model": transport.deployment
+            if transport is not None
+            else profile
+            if os.environ.get("EG_ENTERPRISE") == "1"
+            else "numeric-template-v1",
         }
 
     graph = None

@@ -350,6 +350,23 @@ def test_workflow_only_adds_one_step_after_original_suite() -> None:
     m7_end += len('"${RUNNER_TEMP}/eval-contract-injected.json"\n')
     assert workflow.count("# M7 (ADR-0029)") == 1
     workflow = workflow[:m7_start] + workflow[m7_end:]
+    # ADR-0032 adds matching pg_dump/pg_restore tools for real recovery tests and
+    # expands only the database job's timeout. Keep the original reviewed checks pinned.
+    enterprise_client = (
+        "      - name: PostgreSQL recovery client tools\n"
+        "        run: bash infra/ci/postgres_client.sh\n\n"
+    )
+    assert workflow.count(enterprise_client) == 1
+    workflow = workflow.replace(enterprise_client, "")
+    integration_start = workflow.index("  integration:")
+    container_start = workflow.index("\n  container:", integration_start)
+    integration = workflow[integration_start:container_start]
+    assert integration.count("timeout-minutes: 25") == 1
+    workflow = (
+        workflow[:integration_start]
+        + integration.replace("timeout-minutes: 25", "timeout-minutes: 15")
+        + workflow[container_start:]
+    )
     # Stable at candidate HEAD too; CI checkouts need not contain historical commit objects.
     baseline = workflow.replace("\n" + block, "").encode()
     assert runner.hashes({"workflow": baseline})["workflow"] == (

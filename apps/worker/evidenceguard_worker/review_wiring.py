@@ -79,3 +79,10 @@ def build_inventory_handler(factory: sessionmaker[Session]) -> JobHandler:
     from evidenceguard_worker.inventory_handler import compose_inventory_handler
 
     return compose_inventory_handler(factory, inventory_explanation)
+
+
+def build_enterprise_handler(factory: sessionmaker[Session]) -> JobHandler:
+    from evidenceguard_agents.providers import inventory_explanation
+    from evidenceguard_worker.enterprise_assurance import handler
+
+    return handler(factory, inventory_explanation)

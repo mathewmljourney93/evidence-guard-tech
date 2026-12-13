@@ -1,0 +1,12 @@
+{
+  "schema": "evidenceguard.recovery-receipt.v1",
+  "kind": "postgres_restore",
+  "passed": true,
+  "expected_manifest_sha256": "c74a5dd304c51bff43d6f88300276292f6a9e49d9cc39c8e72c0662cb20df49d",
+  "observed_manifest_sha256": "c74a5dd304c51bff43d6f88300276292f6a9e49d9cc39c8e72c0662cb20df49d",
+  "seconds": 0.392,
+  "applied_erasure_markers": 1,
+  "verified_enterprise_tenants": 1,
+  "backup_created_at": "2026-12-12T17:16:13.907987+00:00",
+  "restored_at": "2026-12-12T17:16:14.478454+00:00"
+}

@@ -5,10 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "evidenceguard"
 version = "0.1.0.dev0"
-description = "Auditable multi-agent RAG for vendor risk review (pre-alpha)."
+description = "Evidence-backed vendor, inventory and enterprise assurance decisions."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "cryptography>=51.0.1",
     "alembic>=1.20.0",
     "fastapi>=0.163.2",
     "psycopg[binary]>=3.3.6",

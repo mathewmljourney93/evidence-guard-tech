@@ -1,6 +1,7 @@
 """Run inventory jobs with the existing durable worker and lease fencing."""
 
 import argparse
+import os
 
 from evidenceguard_persistence.db import create_db_engine, create_session_factory
 from evidenceguard_persistence.inventory import KIND
@@ -20,9 +21,15 @@ def main() -> None:
     restore = install_signal_handlers(stop)
     try:
         factory = create_session_factory(engine)
+        entries = [(KIND, build_inventory_handler(factory))]
+        if os.environ.get("EG_ENTERPRISE") == "1":
+            from evidenceguard_persistence.enterprise import EVAL_KIND
+            from evidenceguard_worker.review_wiring import build_enterprise_handler
+
+            entries.append((EVAL_KIND, build_enterprise_handler(factory)))
         run_worker(
             DatabaseJobStore(factory),
-            HandlerRegistry([(KIND, build_inventory_handler(factory))]),
+            HandlerRegistry(entries),
             stop=stop,
             once=args.once,
         )

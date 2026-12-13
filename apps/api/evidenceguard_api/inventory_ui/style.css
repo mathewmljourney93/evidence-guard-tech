@@ -3,3 +3,10 @@
 svg{width:18px;height:18px;flex-shrink:0}.item-name,.item-sub{display:block}.sidebar svg{overflow:visible}
 
 .user-name,.user-role{display:block}
+
+/* Enterprise views extend the same responsive workbench. */
+.enterprise-actions{display:flex;gap:8px;flex-wrap:wrap;min-width:160px}.enterprise-actions .btn{padding:7px 10px;font-size:11px}.enterprise-search{display:flex;gap:12px;padding:24px}.enterprise-search input{flex:1;min-width:100px}.panel>.quiet-note{padding:0 24px 24px}.stats .stat-card strong{overflow-wrap:anywhere;font-size:26px}.sidebar nav{overflow-y:auto;min-height:0}.sidebar-bottom{flex-shrink:0}@media(max-width:700px){.enterprise-search{flex-direction:column}.enterprise-actions{min-width:130px}.stats .stat-card strong{font-size:21px}}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:7px;padding:20px;display:flex;flex-direction:column;gap:10px}.stat-label{font-size:11px;color:#6c7e81}.stat-card small{font-size:10px;line-height:1.6;color:#7d8b8b}.enterprise-actions .btn:disabled{opacity:.4}
+
+/* Keep the expanded navigation inside the mobile viewport. */
+.sidebar{min-width:0}.sidebar nav{max-width:100%}@media(max-width:720px){.app-shell{grid-template-columns:minmax(0,1fr)}.panel,.stats,.stat-card{min-width:0}.heading-actions{flex-wrap:wrap}}

@@ -280,6 +280,25 @@ class FakeStore:
             raise CommitFailed("commit acknowledgment lost")
 
 
+@pytest.fixture(autouse=True)
+def join_worker_threads_after_test() -> Iterator[None]:
+    """Abnormal-stop cases deliberately leave handlers alive until their finally blocks.
+
+    Releasing a handler does not guarantee it has been scheduled before the next test.
+    Join only threads created by this test; preserve the normal-stop assertion itself.
+    """
+    previous = set(threading.enumerate())
+    yield
+    owned = [
+        thread
+        for thread in threading.enumerate()
+        if thread not in previous and thread.name in {"eg-worker-handler", "eg-worker-heartbeat"}
+    ]
+    for thread in owned:
+        thread.join(WAIT)
+        assert not thread.is_alive(), f"Test left {thread.name} running"
+
+
 # --- helpers --------------------------------------------------------------------------------
 
 
