@@ -1,0 +1,26 @@
+{
+  "proof_level": "verified locally",
+  "implementation_commit": "d724456ed1ffe7da77c00e2ca9e7619e936b2335",
+  "tests": {
+    "offline_passed": 6181,
+    "postgresql_integration_passed": 509,
+    "total_passed": 6690,
+    "enterprise_focused_passed": 22,
+    "mutation_runner_passed": 45
+  },
+  "browser": {
+    "enterprise_checkpoints": 25,
+    "original_inventory_checkpoints": 19,
+    "page_errors": 0
+  },
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_source_files": 268,
+  "wheel_install": "passed",
+  "dependency_advisories": 0,
+  "architecture_review": "VERDICT: ready",
+  "security_review": "VERDICT: ready",
+  "github_ci": "not submitted",
+  "paid_calls": 0,
+  "code_manifest_sha256": "a1028a298ecc96df8aeb940f14e81979f797bcc3f55a5d33420946b83ec7eb01"
+}

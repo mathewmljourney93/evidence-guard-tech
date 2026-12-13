@@ -1,0 +1,1222 @@
+[
+  {
+    "path": ".github/pull_request_template.md",
+    "sha256": "6b431e7cc7efdc5a78f904a3848598931f69fafd4c8a86a255850f104023b53e"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "sha256": "39241fefd63d55156112ca12bfca7974bdc4463ae9855fd70f86890606d95acd"
+  },
+  {
+    "path": ".github/workflows/inventory.yml",
+    "sha256": "3ff36a392936f3ca024c7f7b3ace58b56d550861c98634864ff0f80e889567ee"
+  },
+  {
+    "path": ".github/workflows/secret-scan.yml",
+    "sha256": "35d868a6b519cbd0b926fe1c51d0fe8f18e017bfc7e78058621dffcf1de53d63"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/__init__.py",
+    "sha256": "bce7122c35f872deae6a2323efbe4dbf02d6f837536549f7f5671ee2ea4b67b1"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/__main__.py",
+    "sha256": "1283911425b9c4b04447468e22c55a8f3a2fa1621562119d2d32ec557df47b5f"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/admin.py",
+    "sha256": "c0658e14f39ffb76d0c9c428453b5bfd717b6c9f02b8a730f4b87a780652b685"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/app.py",
+    "sha256": "9486f1377d21aee4afe435e3003d3549ca0021e98819a00e638926905b1843b3"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/auth.py",
+    "sha256": "9b7b7ed37b1faddb1e8d6cc8a474f4286e33e136e02c330fb8e12910561f2d62"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/database.py",
+    "sha256": "9017b7be0fef8883a7a186924143a9d16a40aafeb32a52c47361feff2be53ad6"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/documents.py",
+    "sha256": "74f8d505fa0418f1fdcbb243dab46a887ea966dfd9f33e401028254b2cbd7e16"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/enterprise_admin.py",
+    "sha256": "7416f21fa1226c51552d8c31ecdc8d99c752bd0ba1ee63fa03804d6ebb878840"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/enterprise_routes.py",
+    "sha256": "5933fc6884760acfdf1ecd298c678cddec78b07f2179e7411d684b9cb833d602"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/inventory_app.py",
+    "sha256": "4fd8439da2f98406a9ab0af36653420980912fe3c0d2a38de1db23356ecd07ed"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/inventory_identity.py",
+    "sha256": "ed31c403ab10d019be28a69bdc8d46367eaaa9e8e0558a1e34b12fb2b528a961"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/inventory_ui/app.js",
+    "sha256": "d0451c7dd05d4077ffb66d3c3836de1fc2653f21c01bbf3bded85ee42f4caa56"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/inventory_ui/enterprise.js",
+    "sha256": "c586339cc33af9793603ca137cd68d47e602ad00bebdd9dd059114aed5b7fccc"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/inventory_ui/index.html",
+    "sha256": "284b2af742318a6b562272f48e415ca6d6653beea27f0ed1b3d64769110f07b5"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/inventory_ui/style.css",
+    "sha256": "fe24eacb9fd274c1d860d5a8e2b46b7ef5241783d0d3a052697a00e4712dda70"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/me.py",
+    "sha256": "7cff3a90aba3138cee8d455bed1c209544792910f2f396c4dd507a54c4219813"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/middleware.py",
+    "sha256": "ae5b1410c78e83e2225c73cf9c638cd3e316da9f322da6c715ae98527d4c6909"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/problems.py",
+    "sha256": "7fd81936fc284d193b65d4f9831dbdee8c183847a73b8abbc02980363930a679"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/readiness.py",
+    "sha256": "35e311e9334509b193f215ac321cd0813b092ac02066d9beb1b82638fd45154f"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/reports.py",
+    "sha256": "a062461b4b4bf2f9ccf6ecaf87867390f281b4a8e445f33a544684071877ade5"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/reviews.py",
+    "sha256": "07919f9b8d73dc90d605313f3e8d5a35f4005a939d4e2a23120193696cd4e3f6"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/uploads.py",
+    "sha256": "aeca30a6b1250de2bc0a78c74263c3778bdb4eff1a5e41a3061a99dc05b95602"
+  },
+  {
+    "path": "apps/api/evidenceguard_api/vendors.py",
+    "sha256": "32e56d170e25dd79d1051c6ca49866933dd7a4bbbc83913101ea82618bd37e55"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/__init__.py",
+    "sha256": "5fbbc203986dd27c5f07db7bda60961390a149946ad97d5f862a213de5258a7a"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/__main__.py",
+    "sha256": "5a72f24cb34509d3c7ca76eaaa7f106c777c125d1bb2136ea578d092831178e9"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/anthropic_http.py",
+    "sha256": "e0dcb325b911df8e3a98f4843a91ad1d9ff60db50a744462aeb5d7ff2abb81b1"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/context.py",
+    "sha256": "780ff53c98752a6d7cb66a04964913f54edcdc232df40b71a27ed8c7e701400d"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/enterprise_assurance.py",
+    "sha256": "3aab536d3556e77e93af764c668c630dcc45c806600daab68afea94af97e5f94"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/enterprise_ops.py",
+    "sha256": "219e0eb3e601d94b8225f8908bf6141c085a7866684d94b56e2a5beb4fec3b9b"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/evaluation.py",
+    "sha256": "ccb8046da71f9cd379bef4858ef83d804065bd8b557105bcc41ba8d7cfad96c4"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/evaluation_run.py",
+    "sha256": "586eab848e5dc36dfb1f5d0e9a81c5e1c3ed2ad57d92b07cac177f04009c8671"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/handlers.py",
+    "sha256": "c8e51445c7c6491e31ff563e3d6d76720bcc265163bf3fcadac55439443eb494"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/heartbeat.py",
+    "sha256": "549f751837748081bbd3819f0e9e579378290dbd2a52be4d391f1dec3e00a4e2"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/indexing.py",
+    "sha256": "1610d5dcc328f7d859d761c6e5d18c3769724204dfa5e8baa1d74faf56e348c7"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/ingest.py",
+    "sha256": "bcc2e0efbfd295c1548491c63f0081d440f41fb006f3582b4ac1c6597f1ede0c"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/inventory_cloud.py",
+    "sha256": "4f6a9079399b8b12dca72c75b39acbf2122539d18334e016c0eb8309d401e1b3"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/inventory_demo.py",
+    "sha256": "3ad1cfca0e784ea372e6a19edfd8cb6cca026ebb0c914c16982a0b1311f9cef6"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/inventory_graph_seed.py",
+    "sha256": "ed748c854608226f656199aeee0fefb9eb20e9700662ee0879197d8a15497e05"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/inventory_handler.py",
+    "sha256": "24fa44de1254235af54a272c21d1c6ab277e2fee6e3e09edbb1f6825fc48658c"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/inventory_import.py",
+    "sha256": "bfaadc7b9632a7498eae8c0373d15184eaae1f4f1712b71138dde812a80d61b7"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/inventory_run.py",
+    "sha256": "7b87f0c577f1abdb5ad27b2ed2bd857025ea13fc4344d1d933fe1344734453fe"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/registry.py",
+    "sha256": "e4c27d707474fbd4838487fea3eb2d3b031e8a4e3b8daee9e81538efea38d004"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/retrieval.py",
+    "sha256": "03d1b8c2236a03a7cfbf9c1d3f017fe8a1837bcbaa956a09fc428467a78e55d1"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/review.py",
+    "sha256": "486d61b131fb72e1cc82e47bcaa314a2b965cec8eaa6b530b53b59225975bf82"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/review_seams.py",
+    "sha256": "2810b14882efaaebea7f0cfe9b0670697c7682baf60f49310bee1edeb0748398"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/review_wiring.py",
+    "sha256": "6e9781d3d8a6b3881345eadea2221eafaf98183fc3f14785ed733fd29712e703"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/runtime.py",
+    "sha256": "b7744a68219698926ed669acc4afdb0837bf4fed476c8acdd8d14ca9e0813f9e"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/shutdown.py",
+    "sha256": "7f354eb2630601856d7873624d0f25ab8d66f0bfe195ebc9e4aeca924a8c1c5d"
+  },
+  {
+    "path": "apps/worker/evidenceguard_worker/voyage_http.py",
+    "sha256": "239075bce7b3bea4ea8d1e41aaf0ac2eef272ce1ba9cef89f3f4b99470967308"
+  },
+  {
+    "path": "infra/azure/inventory-cosmos-free.bicep",
+    "sha256": "53a8d4da1fc44edf4146b39dd50c5aaa8f99f9be01e403490cad075bffa3fa15"
+  },
+  {
+    "path": "infra/ci/container_ci.py",
+    "sha256": "fe982d77639c19573f9b91c88698570731caa7806783e86aecf858c180955197"
+  },
+  {
+    "path": "infra/ci/enterprise_browser.py",
+    "sha256": "f7b2a669434ef33888effaf942486d02187cb3a7b2c806c3630c9331eaac3f8f"
+  },
+  {
+    "path": "infra/ci/inventory_browser.py",
+    "sha256": "cc670d10fe4f4dd715c1f782cb143ddd4f5e89dfc85b0b21bb384e3f129e7e86"
+  },
+  {
+    "path": "infra/ci/postgres_client.sh",
+    "sha256": "c72a9d13238af5c6860362c5f761cf4abeef94e7dec1084545a6b8d25a67aba2"
+  },
+  {
+    "path": "infra/ci/review_mutations.py",
+    "sha256": "33d8c32fbd3bad5ee855ee5349144f7297453f37d6077576f9cad826c0eb02ff"
+  },
+  {
+    "path": "infra/dev/generate_inventory_data.py",
+    "sha256": "082d23151daea6260aadbe248fe908b588580856f96cc70246cd49ad9fe7f7be"
+  },
+  {
+    "path": "infra/dev/run_inventory.py",
+    "sha256": "8f0d25d2c0c9258fe59d3a89a48fecb73b158c5a8fefc428bbc9dfd2527d52bd"
+  },
+  {
+    "path": "infra/docker/postgres-init/01-create-test-database.sql",
+    "sha256": "68f88642694e138e60134ffde830142affbaa977b6975a2688a38d98de8e5ef7"
+  },
+  {
+    "path": "infra/enterprise/runtime-grants.sql",
+    "sha256": "34bb3d50d87188c0ec91de5d4395a25b6f7365233c8194989795cc3a415b17d3"
+  },
+  {
+    "path": "infra/fabric/inventory-trial.ipynb",
+    "sha256": "e9e4f9c40e161e8d5de908fda972659e0d86dc18e4f21da3e3786e292b6ad191"
+  },
+  {
+    "path": "infra/inventory/runtime-grants.sql",
+    "sha256": "5994baa25e2b4669c30dc5a0a530b3b86b5b2090eb902a03938f7b5360dcd067"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/__init__.py",
+    "sha256": "aaf78ffd9efafe3573e87818e5813a42c845b4d0f5ab73a5f1f2ecca758abf99"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/anthropic.py",
+    "sha256": "8ffd8dcf918f4a52d077ab2aa73bea0cd121a101d262cf5fe2f2145f58d03f6d"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/artifact_errors.py",
+    "sha256": "e95ad3b71eb6050bf9ca1c2e7dbea7a21a9ba826f4b8344b840c9e347d206e15"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/assembly.py",
+    "sha256": "708ffc716ddd216be472b069e8c3fba2915afa88b707d0db79f34f87263fbdd6"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/data/prompts/risk_analyst/v1.md",
+    "sha256": "f8e485998dc2ff79c839100c27326a6e119135788060237a9fcbe5fed0051b29"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/data/prompts/verifier/v1.md",
+    "sha256": "629f8f972a0f5d6247a54364da59f04d53a1a023472fa00830ebedfe106b007d"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/data/templates/vendor_security_review_v1.toml",
+    "sha256": "26fcbe26dcc47f5991da5b741475c736cec27b1f2bd6ab515ec07ac59895786a"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/planner.py",
+    "sha256": "99a142f70ddf47b1de45674219f72ce93f99f960029099ac3cb57152526f2d2a"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/prompts.py",
+    "sha256": "778a76b6dcc35187f38e491ceb7dd55639d540405942f141acb5e2c177b5f8fe"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/providers.py",
+    "sha256": "48fd283dfeea7da5ec4694c99e880dd8a529adabf865f07f332a01cebaa590d2"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/report.py",
+    "sha256": "d0a3a50b14113406771407b6e5d0dd9aac3eec592c5f98828dab60944f965823"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/report_export.py",
+    "sha256": "23248262c2763d7380bc1705cc49fecc890f73a0d6f5f79acc2348568c73ca06"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/scripted.py",
+    "sha256": "35907b85e5673194f13cbc289416d21008f27ca8eb5496f403065eed6023b586"
+  },
+  {
+    "path": "packages/agents/evidenceguard_agents/templates.py",
+    "sha256": "86ff453dea84f38149e20203eb259a19fafca0468f5b0a6dc6c421af275655c7"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/__init__.py",
+    "sha256": "7251144272e3273c64d841f6ee103a5e4a12142fc39d3fd1112a888ee9c4556b"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/_base.py",
+    "sha256": "d3c234cabf70360fafbd6d7d4c0a718ed7ae38c9034983fe29dc7bd02fd4c1f9"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/agent_outputs.py",
+    "sha256": "9d5955135f0ad4332a54b517777b678fc5c5027731c46e8ae8e7b00b08b7a71e"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/approval.py",
+    "sha256": "ac5e567fab90fac952e1a0dba4b0ee528c802a50ef9079d42dce0395df64c148"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/chunks.py",
+    "sha256": "c8926114151ed0b728ccab4f24fbb299b8fb9b0182c2ce71bbe9ca220c6ff130"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/context.py",
+    "sha256": "15b715683ce9fcc4dc1ee639884e40965998ca2a4e3e950b0f3863cc8912ea59"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/embedding_storage.py",
+    "sha256": "5daf02bc56d258578a3639315e9be2888223e7bd3878879efc64b4ace66ab1b9"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/embeddings.py",
+    "sha256": "ec32c7071ab53cd66c6ce3401b2f0ccc1e27e64dad99713281d1c724f04dc332"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/enterprise.py",
+    "sha256": "e5d8bb73d1ed0b13f0ab2d56618ff0d436d61ea9bfb4aa36f96510fdf4f0c2b4"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/errors.py",
+    "sha256": "c1483e62fe9395f7f3daeb8b6a7070396341867685e5de6d40599158aac5cd19"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/evidence.py",
+    "sha256": "b5839903f26f1106b8108400de1182fae388d9625670e9b27bce8060b06c504c"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/health.py",
+    "sha256": "0c8e640f6b71d1770a73c33b5a9fc93ac02fd246d85139604be3c261e2dc6760"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/ingestion.py",
+    "sha256": "b4c2e5cfe73a0ee95f9726c11486461f3b8b18eb036fb808b9f92ce41ee7dcbc"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/inventory.py",
+    "sha256": "34b7b8c44e32bb6883f830777dc5f9e37f2f8667a5953a7e7c2ad9ce2dc82696"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/inventory_data.py",
+    "sha256": "74e89c611c8bf2b21f2409bf4ad0cd6e67a5ad60a946cd53af2a245afb0a4685"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/inventory_forecast.py",
+    "sha256": "dfbbde6e89728493e70320b5cdd0dfdf0f0e898e91582f26e26a630c26c8366f"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/inventory_graph.py",
+    "sha256": "962d0d0310b374c92bb4a2e3b0145dd274cbed0c3920eb7b77ca6584452b58ac"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/inventory_workspace.py",
+    "sha256": "0ce84500ce111fb202730723b7fdd1bd9e6f2ecf888ad9d4311c5865334455d3"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/jobs.py",
+    "sha256": "a00056a97f5d04b9cd1199e2303f9f5b74329417fb8eacd075e2536f942323e6"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/model_calls.py",
+    "sha256": "4f5622914141d92e08a4786af29bdd8a96755a0551a3f8f0bf7f1d32f743c84c"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/provenance.py",
+    "sha256": "f161d6f0fa56b19d70401891ec18632714dbf7d0f2847fa5d3bfe19d3b28a96b"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/report.py",
+    "sha256": "e0aafdb8759f07e4b389d949afea22a7fbdf5de1abba9830ae42eb8e3c657d39"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/report_content.py",
+    "sha256": "b198d1b95cc3250fb26aec8171bb53c6281ffcdf3e29b3a679af736883347ae5"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/retrieval.py",
+    "sha256": "9ec08891116e1e1b8f526dccfbae135578a0c24132d2545d6048f56d81fce230"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/review_outputs.py",
+    "sha256": "66d983c66299ac8ccff941d379e610f2921fd2c464c39ba6b93793df9564bef6"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/review_report_approval.py",
+    "sha256": "2ed68b389aed7d3421a8c20cf2da47b180b6e941de146940d235e0955867aba5"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/review_stages.py",
+    "sha256": "9918f245c994949d4a53d129ec14de006c30697b94fdc4a5a5ec404edcc84600"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/reviews.py",
+    "sha256": "aadd5310030e7424d5150c47ec044b09a70120bb4e26d034201e306a601e7b59"
+  },
+  {
+    "path": "packages/domain/evidenceguard_domain/revisions.py",
+    "sha256": "cdc9be9f8a37b5e03c1c8cf466cc775fe884f5d49feae35f92001b46849426f5"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/__init__.py",
+    "sha256": "7ea13f7e787abfc9cd6ff01c6adf44cd9955c37bfb03c816fc816af1aaf7bc0c"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/budget.py",
+    "sha256": "e24f167c965185ea4323f1a71dae36c989240e94b7ef8fa5d0adb8cf9681c867"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/cli.py",
+    "sha256": "057f7ccca98ab4ba0d9751a8b53808518f262c56f9abb12d3e19f7e24f708a34"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/config.py",
+    "sha256": "03389db3a22e664d4afcb327a6bf629aa901693ecf6e3f456e05d19f3d3abe83"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/contract.py",
+    "sha256": "5fe25d3fb7c9f2962ba2d63284259cbab873de98653c6ddfa7946e3a7086afb6"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/metrics.py",
+    "sha256": "fcba25cd872a97dd2108152013c9b4d4cc62068e080eb70c3deb421a61c72e6b"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/pricing.py",
+    "sha256": "752e249203fdf6edcea20440d27df414858b1ab77d31905df1bc35d98dc4be34"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/records.py",
+    "sha256": "56751930fc65d95e9d53709b0dc4e66201eef8f3a1963e7c365a57b8a38afad5"
+  },
+  {
+    "path": "packages/evaluation/evidenceguard_evaluation/report.py",
+    "sha256": "36a48051deaaede740bbe0d65dd48900e2f4de7a409c1aa7ae896cd1ddf0401c"
+  },
+  {
+    "path": "packages/observability/evidenceguard_observability/__init__.py",
+    "sha256": "51df8fb413a50f7965cd16c60a442dcfd28c71cf7169f1b731c686b9c8aa6f59"
+  },
+  {
+    "path": "packages/observability/evidenceguard_observability/audit_signing.py",
+    "sha256": "4bda8e07af151e0d8e0ef4d5c69f43e9a1c2a636c97aae89225fb8910c9a6a25"
+  },
+  {
+    "path": "packages/observability/evidenceguard_observability/context.py",
+    "sha256": "0903bd79685f4d08f6d29d7a5f6e17fe34ad70606c837e3b8a93a122aec2b706"
+  },
+  {
+    "path": "packages/observability/evidenceguard_observability/jsonlog.py",
+    "sha256": "34add819a22d8e9f67238ae8f82885623a73853c78b4666a45f9f98744241efd"
+  },
+  {
+    "path": "packages/observability/evidenceguard_observability/privacy_ledger.py",
+    "sha256": "0e5bf7296fb5a08ecf5cc8fff4602e39e2026054a26a340c813448e911cf6815"
+  },
+  {
+    "path": "packages/observability/evidenceguard_observability/provider_spans.py",
+    "sha256": "b42d362d54cbdbb76405c57b767d462158ecf1af97150ca54f6a9e6746b229b1"
+  },
+  {
+    "path": "packages/observability/evidenceguard_observability/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/__init__.py",
+    "sha256": "2336a4afc38ecde56ba7af0039ace9e210fd2ce4f4a67e51c31905fec9299e23"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/accounts.py",
+    "sha256": "3032c0ddefd3a12d64c469b3aca53e60e566a24861fb19325254c32be2f488b5"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/auth.py",
+    "sha256": "f72b32cb40b51e0e6eff643a59bf155391beff0ef9c0cef6ee8dd057ecbf5e0d"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/chunks.py",
+    "sha256": "d49d7b7e0898ea506067af37037b5e64bb6f285c12b42bd0170cd221398a7a2e"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/credentials.py",
+    "sha256": "a3caa73120162e19176bd2ab27f783a7ce7f655e5c9f821bb6157aaaf6268134"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/database_failures.py",
+    "sha256": "cdee88155fdc36b20f0eb5869b911d509448f9b251317fb1ca7fa417734b3779"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/db.py",
+    "sha256": "85a2d98624ac12830cbcee044fa584d856e2f921f81c9886d080a7a5d1bda3aa"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/document_views.py",
+    "sha256": "1b20bd554bac633ce35e8a93cc8e0e4ea4e1988b23bc582044db4626ccb9e5d0"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/documents.py",
+    "sha256": "c90237eb56a3ac0faca83125d7e658b3575b63b683b261c85a5b56978189a785"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/embeddings.py",
+    "sha256": "b49ffa0d0543608ad48fa9738a4262430f506ec0d44bf1c119618f386f01c435"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/enterprise.py",
+    "sha256": "e010dda09fa05dced28983d2f107eb29f4f34d3c5fe4be9b616dccbc27c18a0d"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/enterprise_migrations/0001.sql",
+    "sha256": "06ec32e8ca50955d18a59673dc846d7ec823725442016251173e0ae485d71454"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/indexing.py",
+    "sha256": "c3925d162bc81fb181180bcdfd6a614d957a174719c7393d72068fa9a75ac0c1"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/inventory.py",
+    "sha256": "d36cfaab416968d48ee0fe0c1f3d9e6218b652e574528d78f1e9ba59c2ccf855"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/inventory_migrations/0001.sql",
+    "sha256": "906ab4be53dedf03c42a7c7deb0d9d3553d2d44470df8c6b37fd332378873a1b"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/inventory_migrations/0002.sql",
+    "sha256": "aaf8ef0fe23d22eae8db9eab3ebf7c1b8155ff3426c2040af1fe587c51885faf"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/inventory_migrations/0003.sql",
+    "sha256": "06fb66d84458c9ecaccb56b73cc47d68fe44014e4bfdf2786f4239a7345fa4f6"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/jobs.py",
+    "sha256": "fee2c4c176baa23a9ba56a3b47d3bdd46dcc338fcd07d86e84b7aa685f78b953"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migration_config.py",
+    "sha256": "6a467e58bf6ab52e89349486f8fc68c48bf0b17272101dca8083231bc0d4d560"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/__init__.py",
+    "sha256": "5d005ff97a690a4583c2c72cc0b65f14fccbdfbd441ba3bb77ef518e7d7a05dc"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/env.py",
+    "sha256": "368907a5525b9991eedcf6770fa23a7eb0e2bb13c3938bc58aa99e3af290ecb4"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/script.py.mako",
+    "sha256": "f20baa28076c7b1478c909213fb34bb2c653d83344ff805584f0221b821587d9"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/__init__.py",
+    "sha256": "002fd59e80f0e6b76afa6d8b2715fb2340b20facf8de18071d6cf94943dd7171"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0001_tenancy.py",
+    "sha256": "1599418e61f5902096857067059c8d11498eb483b273e6539b41449a13c059ad"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0002_jobs.py",
+    "sha256": "ddeba293bff53e106b5c3153ab931273a8146f17da1129b01cd269807cd3546e"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0003_documents.py",
+    "sha256": "09794e6fc82d70f52f5b4c85781f7cda5a6efc9f0ec3393897f4aa4ce3328192"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0004_chunks.py",
+    "sha256": "b6dfcdd0df9f5fc5c6c005c458f2b19b832f1d104759b064603c0bdbd1760034"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0005_embeddings.py",
+    "sha256": "93ae7293da9f2d5d9e3b95117d6762e8cec9ce15010ccb463c17943e15356f72"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0006_reviews.py",
+    "sha256": "cf0a82e73bb747e566b77f6bb1d9da05eda60e1ed0940a4974c03ff505541aa6"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0007_review_stages.py",
+    "sha256": "05620ac23a0aa5dfb755be9bb5dcacda0118a938ce643584fd02b07209fdd8e0"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0008_review_outputs.py",
+    "sha256": "477aa16a129b52d8237b6c8f6b53f1751ae8b4d318f5786f501e6989f3ec5f13"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/migrations/versions/v0009_report_approval.py",
+    "sha256": "afb7735b7a71c42e59a8994f2ccddbc54ee3b8162a4c148005695dca0e8293fd"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/models.py",
+    "sha256": "b87efdff10012a5a51f1ee614fbb29a206f18410c72460d34ba1abc3f5b03064"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/readiness.py",
+    "sha256": "aaa4125265fdb154ddf0774fb05420d765ff04429ff341c2a19ec322c2d982ee"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/reports.py",
+    "sha256": "c5c817d2ee24bbf040e60835f75e3341f423c779b120b08a701ee58e11eb0d8e"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/retrieval.py",
+    "sha256": "4380c0d8994ab7c23ef69f8e1ddb0704272fa22c10f19841fbcaeeb2b5817b8e"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/review_outputs.py",
+    "sha256": "8e3f14d420856066520f2cbf25671dde18108e067a0fcf962544138c763f56f9"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/review_stages.py",
+    "sha256": "dbc0f4343d6c301b89e483b9a24aae4f1a2618b1bd0446c355a93b9dafe797e0"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/reviews.py",
+    "sha256": "bdb3b5a61991b2b60327fdcc5ba59be0c556953d7de1a2fe5fe87e14628e2208"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/safety.py",
+    "sha256": "c336173997a8cc08a260db683b361021f45b401b0c514679fc7a3e68597e871b"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/settings.py",
+    "sha256": "770c52d1a7909c549b9799c130e4170ef8176801eda6d6def993c8989f94dbf3"
+  },
+  {
+    "path": "packages/persistence/evidenceguard_persistence/vendors.py",
+    "sha256": "19c8eb20716a9703b4b4f520356242b06138b818920c7240a6f767a132e1ed5d"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/__init__.py",
+    "sha256": "381c741396ebf823640e6a1be3e654bccf4307fcc7e3890d9016df29113da502"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/chunking.py",
+    "sha256": "b21be3e2c9db502ef1a6d34e70e068c71412c463861f6fd83b7dbe28d39260b3"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/embeddings.py",
+    "sha256": "b868a9a8e9d23e58ee22e85d75e3914f8071d497240b3109b633a03b79b7a78b"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/evaluation/__init__.py",
+    "sha256": "2d33c1bbdc1563b8372b054ead11aded984f59353e9d7db3586fb99fa3f3322f"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/evaluation/anchors.py",
+    "sha256": "2090720d8c3a880174803f67a162e6f2a15b95dc74c0fc6e63519c0bb483bf38"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/evaluation/corpus.py",
+    "sha256": "41baab87779fb037dc40c2fcea10923cc4c0164f90e2070c33f2a5a69d87c9a5"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/evaluation/recall.py",
+    "sha256": "c768fda6baeb18350b1be55a9b617b63aaae8b11d89f260d9cfabe4e15e3a143"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/py.typed",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "packages/retrieval/evidenceguard_retrieval/voyage.py",
+    "sha256": "d82a4b0017955d1f50b716200999586761487c140a694e376ec4edc791a84bd4"
+  },
+  {
+    "path": "pyproject.toml",
+    "sha256": "98d01f2ccc948d682121ab0b89aac8fded43d9f1f40f86441a447e5d6543a3fb"
+  },
+  {
+    "path": "tests/conftest.py",
+    "sha256": "9fc7bddd516643000fe7854eff27e35bba098bca87cd9aff5b690017c8a08c46"
+  },
+  {
+    "path": "tests/review_postgres_world.py",
+    "sha256": "451c51ec7f77729b6cd1d25ac50a7eeec6ea56898cfd90d0e2a094696f47ff29"
+  },
+  {
+    "path": "tests/review_world.py",
+    "sha256": "7221b3e69f97f28f305ae117c01fc7a1e573a5ca626ea5314057637106604894"
+  },
+  {
+    "path": "tests/test_accounts.py",
+    "sha256": "b4938fd7cd83eb2bd2cf61a65af848b7dd1273474d13936d7575f0ef2a4e449d"
+  },
+  {
+    "path": "tests/test_admin_cli.py",
+    "sha256": "de60ab4965f9286cf0476fb43522154b187cf7430ce296e8823544bb901fd259"
+  },
+  {
+    "path": "tests/test_agent_outputs.py",
+    "sha256": "5b16af16178eb90f117870e9d4e5270c4bc09c6c35144b30e1b4a80d3d23206e"
+  },
+  {
+    "path": "tests/test_anthropic_http.py",
+    "sha256": "3cbe150598c15557f5b54daa63e36ba2e82d99b8bce3406e3fe4a0f90835cb7d"
+  },
+  {
+    "path": "tests/test_anthropic_provider.py",
+    "sha256": "e752d37bcdebca3af1c1543f0796158be70061bdbbbb9c06d7e79c8a6e43772c"
+  },
+  {
+    "path": "tests/test_api_keys.py",
+    "sha256": "c0c2068c8380714170c7ab9c96975a9ad9f7b67c1bfe6d5a47b90060eebe03ee"
+  },
+  {
+    "path": "tests/test_approval.py",
+    "sha256": "0d937e3462fca0d6dd0690f36522da00971d8a8e3c40dabe5b46cbc51ca77fd3"
+  },
+  {
+    "path": "tests/test_auth_api.py",
+    "sha256": "06a5c64d26fc05ec7299fe014db0e83f29bd90a6e8fefbded61c3050797f0e23"
+  },
+  {
+    "path": "tests/test_chunk_store.py",
+    "sha256": "b468c0b82da965632e998dd3b7f9bbe0d88a4d6ef4d3efe1bd4f66697fd3b478"
+  },
+  {
+    "path": "tests/test_chunking.py",
+    "sha256": "6292dfdb80b8442775712650494abb316e44fdfd1517f7dfa90b25ebca408cd0"
+  },
+  {
+    "path": "tests/test_chunks.py",
+    "sha256": "c120c6e67938523d7c111ee3bc10494b3dbfd293bcbbf4227bd3d95efdd25737"
+  },
+  {
+    "path": "tests/test_container_ci.py",
+    "sha256": "c9192edda8fa66856bd6ab062f9e7798b7d302cebb28606f214d1b99762fc68b"
+  },
+  {
+    "path": "tests/test_container_files.py",
+    "sha256": "fa9ca366d70d210b0fdad1e504c42ee026828110ca2912ef9d334c194c858178"
+  },
+  {
+    "path": "tests/test_database_failures.py",
+    "sha256": "2bdba180bbaa225c3c0d78da1436992d1e82b4faf00350173d9cbbfc91af1005"
+  },
+  {
+    "path": "tests/test_docs_honesty.py",
+    "sha256": "a620f89bc3f4e28bd5b1fac7a5fef896e27c75991c60dfd5b836caf7c61f11a3"
+  },
+  {
+    "path": "tests/test_document_api_postgres.py",
+    "sha256": "338cf0721056f6c60dc3d723961748fff0fd8c441676f8a23ad7a32be9b3fec0"
+  },
+  {
+    "path": "tests/test_document_store.py",
+    "sha256": "412c885c9b9d6f3d6e197235cf51935d15887d578b21d90e4c16829dad19870c"
+  },
+  {
+    "path": "tests/test_document_views.py",
+    "sha256": "28e34fd7ae6c98171312990a9663dbd46a6e69b3b26feefa4ac94e0d4aec071f"
+  },
+  {
+    "path": "tests/test_documents_api.py",
+    "sha256": "3f89377135e79a122052dcbad13c17e6b1602056698ce5451067a1c259889ea8"
+  },
+  {
+    "path": "tests/test_documents_postgres.py",
+    "sha256": "fab321ee245923be2371bb66decfdd02d7bb959042d51571227297fba754ae30"
+  },
+  {
+    "path": "tests/test_embedding_storage.py",
+    "sha256": "83524388001898230a837fcd6c51eaa69a7310638114cc30ab434ff9ced8253a"
+  },
+  {
+    "path": "tests/test_embedding_store.py",
+    "sha256": "0eb7fd4615f9984f67bb5c52cc68c4c1ccabd72110d217b82f401a350c4ee5fe"
+  },
+  {
+    "path": "tests/test_embeddings.py",
+    "sha256": "da5e33eb9173d702fb575fa54e301cc5ebaabe6d19bc24a2fad0f3a0067414c3"
+  },
+  {
+    "path": "tests/test_embeddings_postgres.py",
+    "sha256": "6ed0c72d9cf7a549fb063c65b81cf2e16d742bd7a5f2dca8cea00aec06084f05"
+  },
+  {
+    "path": "tests/test_enterprise.py",
+    "sha256": "6567be326b6edf96a8fc34cdc638916317d504255302b84323c72c25d259ff7a"
+  },
+  {
+    "path": "tests/test_enterprise_assurance.py",
+    "sha256": "28a93ef607b3b50dbdf0b132a240dcf2dca1b38d13849a7a9b28d88c7431ea8a"
+  },
+  {
+    "path": "tests/test_eval_budget.py",
+    "sha256": "bdb5d06d0bdba7d209105e865fac3fcecb49c5e99f9ebe336758c902b1cbcbc2"
+  },
+  {
+    "path": "tests/test_eval_ci_workflow.py",
+    "sha256": "094072d9e30d9899b10200d535547ff0e523aa84d488bb2f719930b3e5d44ed3"
+  },
+  {
+    "path": "tests/test_eval_cli.py",
+    "sha256": "5d3815a8a3c91f6571c9423d33838a3b023d267f80acc3d5e3c13772913c644b"
+  },
+  {
+    "path": "tests/test_eval_configuration_parity.py",
+    "sha256": "afbc4fcf1920350284a490d8850dc058fcab93fe5e7c957d9da8a8460b14f79c"
+  },
+  {
+    "path": "tests/test_eval_contract_postgres.py",
+    "sha256": "f01503636a23ac4a42cbe7a6d05f54117bed272413a62e55b4d0e2ff4dd61c60"
+  },
+  {
+    "path": "tests/test_eval_metrics.py",
+    "sha256": "c6f0db31370f1bd635cadddcc5185f82e45caceadfdbd4c1d2c90e62c36c93ef"
+  },
+  {
+    "path": "tests/test_eval_pricing.py",
+    "sha256": "19ff34c8753919e97d7e77de0497da54a626e99b2554348d773429c2b1cd0c99"
+  },
+  {
+    "path": "tests/test_eval_records.py",
+    "sha256": "409ef818eadec908896c9437e8153aaf1ea54a3d39d34eb9fba285cf4084860c"
+  },
+  {
+    "path": "tests/test_eval_report.py",
+    "sha256": "827efa8c884c415d22d5ba678c6ab61a4d56069b156223c53885252e5966da57"
+  },
+  {
+    "path": "tests/test_eval_selection_config.py",
+    "sha256": "6a0ea73dc642ba21974e52c9d065574903b10a8a78b88a298a13012d6dfdec5b"
+  },
+  {
+    "path": "tests/test_evaluation_anchors.py",
+    "sha256": "096baab212aa8180221665b6f9f0375a98e3fb8c7031f560867a5ca50e129ecf"
+  },
+  {
+    "path": "tests/test_evaluation_corpus.py",
+    "sha256": "aa555d78d104497f7f5ee57cb13c762b2391672cbd7de7abba97b77512e7ca7f"
+  },
+  {
+    "path": "tests/test_evaluation_postgres.py",
+    "sha256": "58a1c929ad6f4f6173eb7d1a3cd797cefe4614cb33dbe5fffee29c3fb29e539a"
+  },
+  {
+    "path": "tests/test_evaluation_recall.py",
+    "sha256": "a90e2dcdc8251ac3c036e6ae0fdc65a3588aa3ff325aadd05ea7188c6747ed29"
+  },
+  {
+    "path": "tests/test_evaluation_worker.py",
+    "sha256": "eb1015ff176e17f0fdef409e1feb4d012b0d0ec082d9d3b223618c93894b993f"
+  },
+  {
+    "path": "tests/test_evidence.py",
+    "sha256": "f22087bbdae8335fc91e4034f6b8ad62988339dc88f1550999bf6b1e882583e7"
+  },
+  {
+    "path": "tests/test_evidence_recheck.py",
+    "sha256": "1c67c09140adbd905a0a7bc8609d65d920e2a4ea2de4de0dc036d3531dc3cc7e"
+  },
+  {
+    "path": "tests/test_health.py",
+    "sha256": "44fc7add1c64b110eca0c8dbcd021eed9f607f2bfc247080783d87d6f6fd7570"
+  },
+  {
+    "path": "tests/test_index_handler.py",
+    "sha256": "402d1b296069e59a950877542da716f5dffddaa6f58f608bd88c094a65393dc9"
+  },
+  {
+    "path": "tests/test_indexing.py",
+    "sha256": "a18554a170192994eb74073a7fd592adab3d20451f980995c4ee54a4bd32a0ac"
+  },
+  {
+    "path": "tests/test_indexing_postgres.py",
+    "sha256": "4c3ddc84be378a4fde302d4607a76d200bfb55f7b39246e1e96a18498ac0e28b"
+  },
+  {
+    "path": "tests/test_ingest_handler.py",
+    "sha256": "f526d63e0fb2ed6f31c1070e2f2e0c1b7ea3154972b2feb546ead6295375ca98"
+  },
+  {
+    "path": "tests/test_ingestion_postgres.py",
+    "sha256": "66e4e8ef98e72ab66970f0a5201a8272f8d7f24a32f086ad03bbd0967dd0e733"
+  },
+  {
+    "path": "tests/test_ingestion_state.py",
+    "sha256": "d04787e2fa466d0c48ffebba4855ed751c07c7c455ca51e73340491961020ee5"
+  },
+  {
+    "path": "tests/test_inventory_analytics.py",
+    "sha256": "c784580c4d305a82382adb4a4c451a709f3ef31da1c7b57c0d5e313e644f4001"
+  },
+  {
+    "path": "tests/test_inventory_application.py",
+    "sha256": "b5c143225a339e8718d43f0b2ce5cbbe0668e687e8bc1b301f6f6d858621404c"
+  },
+  {
+    "path": "tests/test_inventory_concept.py",
+    "sha256": "5e60c2f15b0e844c42acd57de083e554375adec8f06f6fa98b16ab5256788301"
+  },
+  {
+    "path": "tests/test_inventory_identity.py",
+    "sha256": "a5f347055e704b96ce728a6cbad9c7772ce6358b9f2f0adda60b7b139cc6378a"
+  },
+  {
+    "path": "tests/test_inventory_transports.py",
+    "sha256": "ca58749492b0b61c8b5854cd293a9a28a6da3d7dd3c885e1ff10db30d7c9cb63"
+  },
+  {
+    "path": "tests/test_job_store.py",
+    "sha256": "60681e6bcfd3b78202f9d974ad55265336cf09fa53bcc5c3810dc0b3bb2dfbe9"
+  },
+  {
+    "path": "tests/test_jobs.py",
+    "sha256": "8d8166ecc8c6b457b361a337e9881a0faf284ed93058c9d354f57d11552d41be"
+  },
+  {
+    "path": "tests/test_jobs_postgres.py",
+    "sha256": "3fcba54adafb83717d75c5ba8123fc6266c57260f7a4ea4b11f7eea6e021c2eb"
+  },
+  {
+    "path": "tests/test_logging.py",
+    "sha256": "33486bf435d7d3c39592689606b1be7509705892b088c678f740ebe28d7a6e69"
+  },
+  {
+    "path": "tests/test_model_calls.py",
+    "sha256": "f896ec19401f9b59eaf0da2857800e2c6c74c0b29e33e1f15b1ab31215274d89"
+  },
+  {
+    "path": "tests/test_openapi.py",
+    "sha256": "51e7709961a1d70d9086d683d1d318320538467ddc92f3c65000c78046dd5369"
+  },
+  {
+    "path": "tests/test_packaging.py",
+    "sha256": "45512f87b7831b555ff97cf9d8dbed45194b9987ffdd26060f687129da939a07"
+  },
+  {
+    "path": "tests/test_persistence.py",
+    "sha256": "20045abcc046e16cf2872b7925596b4b3bcf6e9e340707a3ef54ae196d4258f3"
+  },
+  {
+    "path": "tests/test_persistence_postgres.py",
+    "sha256": "e3e38f936c5e48673f7b54fce6fc571d3212be5ce818a59dcc0b0330a9178e34"
+  },
+  {
+    "path": "tests/test_persistence_safety.py",
+    "sha256": "de49e4c3f18c8cd1164d254fbf0f411dee4ccb58d95ce881a3d94e0a24d716d5"
+  },
+  {
+    "path": "tests/test_problems.py",
+    "sha256": "5f4db5ff7e6aaf2d2bb224fc7065f8db568c55d8096cbbef491c14467e659a21"
+  },
+  {
+    "path": "tests/test_prompts.py",
+    "sha256": "a6e5d3920a905d0859aa9b00483b617b171ecc594745262595e50cb6794cae32"
+  },
+  {
+    "path": "tests/test_provenance.py",
+    "sha256": "34590c4fc2aa54fa3d9f3be33c342172d2fbbce07356031010c3dafccccb6e33"
+  },
+  {
+    "path": "tests/test_provider_spans.py",
+    "sha256": "70e73ad9d30860dc8221b1b89a689fd5aae24d05c0dd20ce8e892467ffb499da"
+  },
+  {
+    "path": "tests/test_quote_matching.py",
+    "sha256": "9cfb02c4e95bb14b8c16a7d5577c24df8183b3e839660ebfde988b8be69ef414"
+  },
+  {
+    "path": "tests/test_readiness.py",
+    "sha256": "d3021c66913838fec3c0006bcfcd0dd9724c306f23d77f213ab82cd3c7c95ef0"
+  },
+  {
+    "path": "tests/test_report_builder.py",
+    "sha256": "134fb8c9c808de13aaaa896d7be1037c60cbd02d625c3b05bdae05da50931bc1"
+  },
+  {
+    "path": "tests/test_report_content.py",
+    "sha256": "54e402b6743660eb36c2f04345a43c67e626c5f0892e3bfe0318240b07e44d65"
+  },
+  {
+    "path": "tests/test_report_export.py",
+    "sha256": "e95db0a672ecb6b6b8d6ab82d6cbfdd113c3c0b4e0f9ae89844eec2d3c929a46"
+  },
+  {
+    "path": "tests/test_report_hashing.py",
+    "sha256": "aceaf0d4487065bbb174535948553e8cb706334180c182dfc3c22d6022d5cd0e"
+  },
+  {
+    "path": "tests/test_report_migration.py",
+    "sha256": "2cf67c1ecedce725117f7d593c6bc6007e7ae43b3b081499195475467f300a4d"
+  },
+  {
+    "path": "tests/test_report_renderer.py",
+    "sha256": "425fe271586d799925084726b6c7a4ac9381a878b7a8654678a2448b9334eb52"
+  },
+  {
+    "path": "tests/test_reports_api_postgres.py",
+    "sha256": "e0ca705681ec0746d4c3f5fbfe170033a5273d88e257013e3cd2290c7ef5acdc"
+  },
+  {
+    "path": "tests/test_reports_persistence.py",
+    "sha256": "7134781a081e4424ceec8b100cf3e1803b1ee55b3c75dbeee8fbf98d92baac8d"
+  },
+  {
+    "path": "tests/test_request_assembly.py",
+    "sha256": "98f7ad065bed3aa1127c6417cf0a457de2b5219ae839f9f46cc2f5f54c5120a4"
+  },
+  {
+    "path": "tests/test_request_ids.py",
+    "sha256": "bf11d9db9b3dfb8b39c1d6204ec52380a069412e7d93c41bbadeb303e23519b2"
+  },
+  {
+    "path": "tests/test_retrieval_contracts.py",
+    "sha256": "a7ad5fa5b8bd36afed9fcc8fd260ee566f8e448543e2fc7bdf2cd2bb04979c3d"
+  },
+  {
+    "path": "tests/test_retrieval_orchestration.py",
+    "sha256": "2a970752424c973ed6efa07ac5e64a645c89625f1a248cb9590b6dc669ca86df"
+  },
+  {
+    "path": "tests/test_retrieval_postgres.py",
+    "sha256": "c069aa978e4b04413f9715713332c6c963492ddc665d8104dd7177c2c55523f7"
+  },
+  {
+    "path": "tests/test_retrieval_store.py",
+    "sha256": "5ded4f59cb846c6a24662fc73d41d764e45e3295d6087a15d1119733d85653ac"
+  },
+  {
+    "path": "tests/test_review_anthropic_composition.py",
+    "sha256": "3ed596d05d1bc514d0c7eda9303f9ba0f31b387786be2d3ed5620390a7c3be1d"
+  },
+  {
+    "path": "tests/test_review_api_postgres.py",
+    "sha256": "42d8a203b3db9ef3c8fcdfa2ba9e549defe2538195ddbd0bce752dd90973c480"
+  },
+  {
+    "path": "tests/test_review_canary_postgres.py",
+    "sha256": "faaf85c6aca18e9f3b590370d6ae126a72bec64c00ee34a257d05df367a2f5a7"
+  },
+  {
+    "path": "tests/test_review_creation.py",
+    "sha256": "def691614f29e597695886f34f45a0af888c56b5ad4b3c44e7eec06ac30535b8"
+  },
+  {
+    "path": "tests/test_review_handler.py",
+    "sha256": "9b6bd6b1401cb40855af816ee4817818ef59dfcf35b7e72b0407305ce1302938"
+  },
+  {
+    "path": "tests/test_review_handler_postgres.py",
+    "sha256": "1954b10ed1915f450f4916b647c5a03f35344841346912d4adad0eec6e4e39c6"
+  },
+  {
+    "path": "tests/test_review_mutation_runner.py",
+    "sha256": "e591e1420dadfde9a4d613db91b8c19c36c7a7297629b861be36a2a59dc6531a"
+  },
+  {
+    "path": "tests/test_review_output_persistence.py",
+    "sha256": "c1bf8c96615d2d5ef2d53c5661c45d4a0e332a7a678e5894037c132e4644f122"
+  },
+  {
+    "path": "tests/test_review_output_values.py",
+    "sha256": "070b10bd4127cffaa6b0371b17cfbf58cdce6cabc2cc80000e502f61aed1b7a7"
+  },
+  {
+    "path": "tests/test_review_outputs_postgres.py",
+    "sha256": "24375fb879e905bf902f13ba4a36c96b0e8b89a5fe7a5fd64e2688726f52dd61"
+  },
+  {
+    "path": "tests/test_review_report_approval.py",
+    "sha256": "85b1d32bc131b4f013e9224fb4dda18220aa5c0caf32468b7a1e35b3f7ae0010"
+  },
+  {
+    "path": "tests/test_review_settings.py",
+    "sha256": "06b32a30866006cf33bead72e7fa16b262b4e65e77aaf4838b3f630e2f0fdc38"
+  },
+  {
+    "path": "tests/test_review_stage_persistence.py",
+    "sha256": "941fa1d6caf62f4ed87aa8ae5b8722f6749e162468837fa403a0355d9611d1a4"
+  },
+  {
+    "path": "tests/test_review_stage_planner.py",
+    "sha256": "e12939a5b65f9e6b4be97e675db039937168aa4a1b5acd74042ac8897e288d4a"
+  },
+  {
+    "path": "tests/test_review_stage_values.py",
+    "sha256": "e7fac38c2f191acc8808b60a6abb1cd2b1ddc81d560cdda4e10ed8f20cbb6f1a"
+  },
+  {
+    "path": "tests/test_review_stages_postgres.py",
+    "sha256": "0fd87fb760c94da0bb16d72fb1585d91385f4852196154b6d4552721e7d54da8"
+  },
+  {
+    "path": "tests/test_review_templates.py",
+    "sha256": "adce93f989631ff88f15eb8ccedc5e84bf626f6af5f6b635f8982aa3847773a7"
+  },
+  {
+    "path": "tests/test_review_values.py",
+    "sha256": "88d5706138c50c4530999e1662654e3968591d4a74de4bdd59af8aa03342076e"
+  },
+  {
+    "path": "tests/test_review_wiring.py",
+    "sha256": "76d519a608ca07d2347ea2f4ae604685becfba5e161f9d23de4bffd9e6973026"
+  },
+  {
+    "path": "tests/test_reviews_api.py",
+    "sha256": "cde433e35ad68aa31b211d1716a3147c4ea20609262ad19b987560e24c703135"
+  },
+  {
+    "path": "tests/test_reviews_postgres.py",
+    "sha256": "b057db158254f95d69f4cdea586d3ba8887e5c08ac3a142e1e3018ef862bbb2a"
+  },
+  {
+    "path": "tests/test_revisions.py",
+    "sha256": "6f306408b8a8b694794afedcc298302ea11b96eaae1c1f7183144e906fd58fa4"
+  },
+  {
+    "path": "tests/test_scripted_provider.py",
+    "sha256": "0995ed89a1888d19b4927fb72f17c4b4091efbf57c93b04a4bf40c71d1d19262"
+  },
+  {
+    "path": "tests/test_transaction_process_control.py",
+    "sha256": "a8bc262b49378e36bf5929607cf2b69267d9a284279a6ce25c322285d4481120"
+  },
+  {
+    "path": "tests/test_uploads.py",
+    "sha256": "587f0265443916b5d9b8c224d38205508012fa9853a7e669ebd137e2a22ab7af"
+  },
+  {
+    "path": "tests/test_vendor_store.py",
+    "sha256": "0ec3d7c2b2e2f9f8a64eeb3801b620cdaabf85c3f6ba1ef8a1fb46bdb40cfb6c"
+  },
+  {
+    "path": "tests/test_vendors_api.py",
+    "sha256": "551808c6309495e94e0456222a4d10b144a0e4f06035819b183ef70726c65240"
+  },
+  {
+    "path": "tests/test_voyage_adapter.py",
+    "sha256": "f8e66ab17dd517bf6be56343f1793e201dc5842a0e6859288792777280463219"
+  },
+  {
+    "path": "tests/test_voyage_http.py",
+    "sha256": "c617e9e8848f0b06b01fb3afdac73899107082a0297479982332c26a118f4e75"
+  },
+  {
+    "path": "tests/test_voyage_postgres.py",
+    "sha256": "a857e58dbfee08d2813d93cf390cb6ec91efb38a1b46d296331fca5b13cceea0"
+  },
+  {
+    "path": "tests/test_worker_cli.py",
+    "sha256": "c0dca75575eabd9b2f140b8f7aa8f7c53db17b3f812bdf8b848478fe07ad303c"
+  },
+  {
+    "path": "tests/test_worker_heartbeat.py",
+    "sha256": "54c1d2f31ffc5ac03ccce4d98588e691f000be04ec4aa9a3577f9764a97fc4a2"
+  },
+  {
+    "path": "tests/test_worker_postgres.py",
+    "sha256": "e0a41fb460c1e7676e569abc19a06c2b8951544b2b0833ce56f04d6827e4d14a"
+  },
+  {
+    "path": "tests/test_worker_runtime.py",
+    "sha256": "8ff22f35c2edc8821b27a69278112fb7d594347b5a0a2d2a6f47d981633e4bf0"
+  },
+  {
+    "path": "uv.lock",
+    "sha256": "43fee91335f81834087af587bbcf31edb82c3b8c3b00d4afa646a55309e2ebb2"
+  }
+]

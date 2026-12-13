@@ -85,7 +85,11 @@ checks review/control/audit hashes, approval references, privacy counts and publ
 counts; it is not a byte-for-byte comparison of every table value. Failed restores stay
 isolated and require operator cleanup; they are never promoted automatically.
 
-Keys and journal checkpoints are independent trust anchors. A database-only rollback cannot
+The API reads the signing key to create audit packs and journal records; the operator uses it
+for reconciliation. The diagram's operator boundary represents provisioning and retention,
+not an isolated signing service. Restrict file access to those processes. This local design
+trusts the API host and does not protect signing authority from a compromised API process.
+Keys and journal checkpoints are independent trust anchors relative to the database. A database-only rollback cannot
 undo recorded erasures. An attacker controlling the entire trusted filesystem, operator
 identity and keys is outside that protection. The verifier trusts a separately supplied public
 key; a key packaged with a sample demonstrates verification but does not establish its identity

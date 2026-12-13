@@ -38,3 +38,17 @@ uv run --locked python -m evidenceguard_api.enterprise_admin verify --pack docs/
 
 The signature binds the whole supplied snapshot; event chains and approval/revision references
 are checked independently. Signer identity needs a separately trusted key channel for real use.
+
+## Verification receipt
+
+The frozen implementation passed **6,690 tests** in two partitions: 6,181 database-independent
+and 509 real PostgreSQL integration tests. The focused enterprise suite passed 22 tests; these
+are included in the total. Both connected browser walkthroughs passed (25 enterprise and
+19 original inventory checkpoints), with no page errors. Formatting, lint, strict type checking
+(268 source files), installed-wheel assets and the locked dependency advisory check passed.
+Both independent reviews returned `VERDICT: ready`.
+
+`verification.json` binds the result to the implementation commit; `code-manifest.json` pins
+the code, tests and infrastructure bytes. `vendor-mutation-controls.json` records successful
+baseline/restored controls and all four caught mutations. These are local receipts; the branch
+uses the normal GitHub pull-request checks when submitted. No cloud deployment was performed.

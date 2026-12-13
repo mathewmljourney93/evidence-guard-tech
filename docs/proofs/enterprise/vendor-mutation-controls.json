@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "candidate_commit": "d724456ed1ffe7da77c00e2ca9e7619e936b2335",
+  "candidate_manifest_sha256": "8c07ae54a88bd5ecd48249e058d97b9233e705f5fdb3b6e65feae36797300c44",
+  "runner_sha256": "33d8c32fbd3bad5ee855ee5349144f7297453f37d6077576f9cad826c0eb02ff",
+  "lockfile_sha256": "43fee91335f81834087af587bbcf31edb82c3b8c3b00d4afa646a55309e2ebb2",
+  "workflow_sha256": "39241fefd63d55156112ca12bfca7974bdc4463ae9855fd70f86890606d95acd",
+  "temporary_resources_removed": true
+}
